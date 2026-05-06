@@ -1,0 +1,1459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Verneuil's Disease · Maladie de Verneuil · Enfermedad de Verneuil</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #f5f0e8;
+    --cream-dark: #ede7d8;
+    --slate: #1c3a4a;
+    --slate-light: #2d5468;
+    --teal: #2a8a7a;
+    --teal-light: #3aa898;
+    --amber: #c8843a;
+    --amber-light: #e8a84c;
+    --text: #2a2a2a;
+    --text-muted: #5a6a74;
+    --white: #ffffff;
+    --shadow: rgba(28,58,74,0.12);
+    --border: rgba(28,58,74,0.1);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Jost', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    font-size: 17px;
+    line-height: 1.75;
+    overflow-x: hidden;
+  }
+
+  /* LANGUAGE SWITCHER */
+  .lang-bar {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 1000;
+    background: var(--slate);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 2.5rem;
+    height: 52px;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.2);
+  }
+  .lang-bar .site-id {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    color: rgba(255,255,255,0.65);
+    letter-spacing: 0.05em;
+    font-style: italic;
+  }
+  .lang-buttons { display: flex; gap: 0.4rem; }
+  .lang-btn {
+    padding: 0.3rem 1rem;
+    border: 1.5px solid rgba(255,255,255,0.25);
+    background: transparent;
+    color: rgba(255,255,255,0.6);
+    font-family: 'Jost', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 2px;
+    transition: all 0.2s;
+  }
+  .lang-btn:hover, .lang-btn.active {
+    background: var(--teal);
+    border-color: var(--teal);
+    color: white;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 52px; left: 0; right: 0;
+    z-index: 999;
+    background: rgba(245,240,232,0.97);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    padding: 0 1rem;
+    height: 54px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  nav::-webkit-scrollbar { display: none; }
+  .nav-link {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    text-decoration: none;
+    padding: 0.4rem 0.9rem;
+    white-space: nowrap;
+    transition: color 0.2s;
+    border-bottom: 2px solid transparent;
+    height: 54px;
+    display: flex;
+    align-items: center;
+  }
+  .nav-link:hover { color: var(--teal); border-bottom-color: var(--teal); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    background: var(--slate);
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    padding-top: 106px;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -20%; right: -10%;
+    width: 700px; height: 700px;
+    background: radial-gradient(circle, rgba(42,138,122,0.18) 0%, transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -10%; left: -5%;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(200,132,58,0.12) 0%, transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  .hero-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 6rem 2.5rem 5rem;
+    position: relative;
+    z-index: 1;
+  }
+  .hero-tag {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--teal-light);
+    border: 1px solid rgba(42,138,122,0.4);
+    padding: 0.35rem 1rem;
+    border-radius: 2px;
+    margin-bottom: 2rem;
+    animation: fadeUp 0.8s ease both;
+  }
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3rem, 7vw, 5.5rem);
+    font-weight: 600;
+    color: white;
+    line-height: 1.05;
+    margin-bottom: 1rem;
+    animation: fadeUp 0.8s 0.1s ease both;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--amber-light);
+  }
+  .hero-subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-style: italic;
+    color: rgba(255,255,255,0.55);
+    margin-bottom: 2.5rem;
+    animation: fadeUp 0.8s 0.2s ease both;
+  }
+  .hero-desc {
+    font-size: 1.05rem;
+    color: rgba(255,255,255,0.75);
+    max-width: 620px;
+    line-height: 1.8;
+    margin-bottom: 3rem;
+    font-weight: 300;
+    animation: fadeUp 0.8s 0.3s ease both;
+  }
+  .hero-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    max-width: 540px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 4px;
+    overflow: hidden;
+    animation: fadeUp 0.8s 0.4s ease both;
+  }
+  .stat {
+    padding: 1.4rem 1.2rem;
+    background: rgba(255,255,255,0.03);
+    text-align: center;
+  }
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.2rem;
+    font-weight: 600;
+    color: var(--amber-light);
+    display: block;
+    line-height: 1;
+    margin-bottom: 0.3rem;
+  }
+  .stat-label {
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.45);
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* MAIN CONTENT */
+  main { position: relative; }
+
+  /* SECTION STYLES */
+  section {
+    padding: 6rem 2.5rem;
+    position: relative;
+  }
+  section:nth-child(even) { background: var(--cream-dark); }
+  section:nth-child(odd) { background: var(--cream); }
+
+  .section-inner {
+    max-width: 860px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+  }
+  .section-label::after {
+    content: '';
+    flex: 1;
+    max-width: 40px;
+    height: 1px;
+    background: var(--teal);
+    opacity: 0.5;
+  }
+
+  h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 600;
+    color: var(--slate);
+    line-height: 1.15;
+    margin-bottom: 2rem;
+  }
+  h2 em { font-style: italic; color: var(--teal); }
+
+  h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--slate);
+    margin-bottom: 0.8rem;
+    margin-top: 2rem;
+  }
+
+  p { margin-bottom: 1.2rem; color: #3a3a3a; font-weight: 300; }
+  p:last-child { margin-bottom: 0; }
+
+  strong { font-weight: 600; color: var(--slate); }
+
+  /* CALLOUT BOX */
+  .callout {
+    background: white;
+    border-left: 4px solid var(--teal);
+    padding: 1.5rem 2rem;
+    border-radius: 0 6px 6px 0;
+    margin: 2rem 0;
+    box-shadow: 0 2px 20px var(--shadow);
+  }
+  .callout.warning { border-left-color: var(--amber); }
+  .callout.info { border-left-color: var(--slate-light); }
+  .callout p { color: var(--text-muted); font-size: 0.95rem; }
+
+  /* GRID CARDS */
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.5rem;
+    margin: 2.5rem 0;
+  }
+  .card {
+    background: white;
+    padding: 1.8rem;
+    border-radius: 6px;
+    box-shadow: 0 2px 20px var(--shadow);
+    border: 1px solid var(--border);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .card:hover { transform: translateY(-3px); box-shadow: 0 8px 30px var(--shadow); }
+  .card-icon {
+    font-size: 2rem;
+    margin-bottom: 0.8rem;
+    display: block;
+  }
+  .card h4 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--slate);
+    margin-bottom: 0.5rem;
+  }
+  .card p { font-size: 0.9rem; color: var(--text-muted); margin: 0; }
+
+  /* SEVERITY TABLE */
+  .severity-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin: 2.5rem 0;
+  }
+  .severity-card {
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 24px var(--shadow);
+  }
+  .severity-header {
+    padding: 1.2rem 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+  .severity-card:nth-child(1) .severity-header { background: #e8f4ec; }
+  .severity-card:nth-child(2) .severity-header { background: #fef3e2; }
+  .severity-card:nth-child(3) .severity-header { background: #fde8e8; }
+  .severity-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.5rem;
+    font-weight: 700;
+    line-height: 1;
+  }
+  .severity-card:nth-child(1) .severity-num { color: #2a7a4a; }
+  .severity-card:nth-child(2) .severity-num { color: #c8700a; }
+  .severity-card:nth-child(3) .severity-num { color: #c03030; }
+  .severity-body { padding: 1.5rem; background: white; }
+  .severity-body h4 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    color: var(--slate);
+    font-weight: 600;
+    margin-bottom: 0.6rem;
+  }
+  .severity-body p { font-size: 0.88rem; color: var(--text-muted); margin: 0; line-height: 1.6; }
+
+  /* TREATMENT TABS */
+  .treatment-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin: 2rem 0;
+  }
+  .treatment-item {
+    background: white;
+    border-radius: 8px;
+    padding: 1.8rem;
+    box-shadow: 0 2px 16px var(--shadow);
+    border: 1px solid var(--border);
+  }
+  .treatment-item .t-label {
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 0.5rem;
+    display: block;
+  }
+  .treatment-item h4 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    color: var(--slate);
+    font-weight: 600;
+    margin-bottom: 0.8rem;
+  }
+  .treatment-item p { font-size: 0.9rem; color: var(--text-muted); margin: 0; line-height: 1.7; }
+
+  /* BIOLOGICS TABLE */
+  .bio-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 2rem 0;
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 20px var(--shadow);
+    font-size: 0.9rem;
+  }
+  .bio-table th {
+    background: var(--slate);
+    color: white;
+    padding: 0.9rem 1.2rem;
+    text-align: left;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .bio-table td {
+    padding: 1rem 1.2rem;
+    border-bottom: 1px solid var(--border);
+    color: var(--text-muted);
+    vertical-align: top;
+  }
+  .bio-table tr:last-child td { border-bottom: none; }
+  .bio-table tr:hover td { background: var(--cream); }
+  .bio-table td:first-child { font-weight: 600; color: var(--slate); }
+  .approved-badge {
+    display: inline-block;
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    padding: 0.2rem 0.6rem;
+    border-radius: 20px;
+    background: #e0f4ee;
+    color: #1a6a4a;
+  }
+  .pipeline-badge {
+    display: inline-block;
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    padding: 0.2rem 0.6rem;
+    border-radius: 20px;
+    background: #fef3e2;
+    color: #8a5a10;
+  }
+
+  /* COMORBIDITIES */
+  .comorbid-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin: 1.5rem 0;
+  }
+  .comorbid-tag {
+    background: white;
+    border: 1px solid var(--border);
+    padding: 0.4rem 1rem;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    color: var(--slate);
+    box-shadow: 0 1px 8px var(--shadow);
+    font-weight: 400;
+  }
+
+  /* HISTORY SECTION */
+  .history-timeline {
+    position: relative;
+    padding-left: 2.5rem;
+    margin: 2.5rem 0;
+  }
+  .history-timeline::before {
+    content: '';
+    position: absolute;
+    left: 0.4rem;
+    top: 0.5rem; bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--teal), transparent);
+  }
+  .timeline-item {
+    position: relative;
+    margin-bottom: 2.2rem;
+  }
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -2.1rem;
+    top: 0.5rem;
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: var(--teal);
+    border: 2px solid var(--cream);
+    box-shadow: 0 0 0 2px var(--teal);
+  }
+  .timeline-year {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    color: var(--teal);
+    text-transform: uppercase;
+    margin-bottom: 0.3rem;
+    display: block;
+  }
+  .timeline-item h4 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--slate);
+    margin-bottom: 0.4rem;
+  }
+  .timeline-item p { font-size: 0.9rem; color: var(--text-muted); margin: 0; line-height: 1.6; }
+
+  /* IMPORTANT NOTICE */
+  .notice {
+    background: linear-gradient(135deg, var(--slate) 0%, var(--slate-light) 100%);
+    color: white;
+    padding: 4rem 2.5rem;
+    text-align: center;
+  }
+  .notice-inner { max-width: 660px; margin: 0 auto; }
+  .notice h2 { color: white; margin-bottom: 1.2rem; font-size: 2rem; }
+  .notice p { color: rgba(255,255,255,0.75); font-weight: 300; margin-bottom: 1rem; }
+
+  /* RESOURCES */
+  .resource-links {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1rem;
+    margin: 2rem 0;
+  }
+  .resource-link {
+    display: block;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 1.4rem 1.6rem;
+    text-decoration: none;
+    color: var(--slate);
+    box-shadow: 0 2px 12px var(--shadow);
+    transition: all 0.2s;
+  }
+  .resource-link:hover {
+    border-color: var(--teal);
+    box-shadow: 0 4px 24px var(--shadow);
+    transform: translateY(-2px);
+  }
+  .resource-link .r-country {
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 0.3rem;
+    display: block;
+  }
+  .resource-link .r-name { font-weight: 600; font-size: 0.95rem; display: block; margin-bottom: 0.2rem; }
+  .resource-link .r-desc { font-size: 0.82rem; color: var(--text-muted); }
+
+  /* FOOTER */
+  footer {
+    background: var(--slate);
+    color: rgba(255,255,255,0.5);
+    padding: 3rem 2.5rem;
+    text-align: center;
+    font-size: 0.85rem;
+    line-height: 1.8;
+  }
+  footer strong { color: rgba(255,255,255,0.8); }
+
+  /* LANGUAGE-SPECIFIC DISPLAY */
+  [data-lang] { display: none; }
+  body.lang-en [data-lang="en"] { display: block; }
+  body.lang-fr [data-lang="fr"] { display: block; }
+  body.lang-es [data-lang="es"] { display: block; }
+  body.lang-en .nav-link[data-lang="en"],
+  body.lang-fr .nav-link[data-lang="fr"],
+  body.lang-es .nav-link[data-lang="es"] { display: flex; }
+  .nav-link { display: none; }
+  .inline-lang { display: none; }
+  body.lang-en .inline-lang[data-lang="en"] { display: inline; }
+  body.lang-fr .inline-lang[data-lang="fr"] { display: inline; }
+  body.lang-es .inline-lang[data-lang="es"] { display: inline; }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    .hero-stats { grid-template-columns: repeat(3,1fr); }
+    .severity-grid { grid-template-columns: 1fr; }
+    .treatment-grid { grid-template-columns: 1fr; }
+    .lang-bar { padding: 0 1rem; }
+    .lang-bar .site-id { display: none; }
+    section { padding: 4rem 1.5rem; }
+    .bio-table { font-size: 0.8rem; }
+    .bio-table th, .bio-table td { padding: 0.7rem 0.8rem; }
+  }
+</style>
+</head>
+<body class="lang-en">
+
+<!-- LANGUAGE BAR -->
+<div class="lang-bar">
+  <span class="site-id">Verneuil's Disease · Maladie de Verneuil · Enfermedad de Verneuil</span>
+  <div class="lang-buttons">
+    <button class="lang-btn active" onclick="setLang('en')">EN</button>
+    <button class="lang-btn" onclick="setLang('fr')">FR</button>
+    <button class="lang-btn" onclick="setLang('es')">ES</button>
+  </div>
+</div>
+
+<!-- NAV — EN -->
+<nav>
+  <a class="nav-link" data-lang="en" href="#overview">Overview</a>
+  <a class="nav-link" data-lang="en" href="#history">History</a>
+  <a class="nav-link" data-lang="en" href="#symptoms">Symptoms</a>
+  <a class="nav-link" data-lang="en" href="#causes">Causes</a>
+  <a class="nav-link" data-lang="en" href="#diagnosis">Diagnosis</a>
+  <a class="nav-link" data-lang="en" href="#severity">Severity</a>
+  <a class="nav-link" data-lang="en" href="#comorbidities">Comorbidities</a>
+  <a class="nav-link" data-lang="en" href="#treatment">Treatment</a>
+  <a class="nav-link" data-lang="en" href="#life">Living with HS</a>
+  <a class="nav-link" data-lang="en" href="#resources">Resources</a>
+  <!-- FR -->
+  <a class="nav-link" data-lang="fr" href="#overview">Vue d'ensemble</a>
+  <a class="nav-link" data-lang="fr" href="#history">Histoire</a>
+  <a class="nav-link" data-lang="fr" href="#symptoms">Symptômes</a>
+  <a class="nav-link" data-lang="fr" href="#causes">Causes</a>
+  <a class="nav-link" data-lang="fr" href="#diagnosis">Diagnostic</a>
+  <a class="nav-link" data-lang="fr" href="#severity">Sévérité</a>
+  <a class="nav-link" data-lang="fr" href="#comorbidities">Comorbidités</a>
+  <a class="nav-link" data-lang="fr" href="#treatment">Traitements</a>
+  <a class="nav-link" data-lang="fr" href="#life">Vivre avec</a>
+  <a class="nav-link" data-lang="fr" href="#resources">Ressources</a>
+  <!-- ES -->
+  <a class="nav-link" data-lang="es" href="#overview">Descripción</a>
+  <a class="nav-link" data-lang="es" href="#history">Historia</a>
+  <a class="nav-link" data-lang="es" href="#symptoms">Síntomas</a>
+  <a class="nav-link" data-lang="es" href="#causes">Causas</a>
+  <a class="nav-link" data-lang="es" href="#diagnosis">Diagnóstico</a>
+  <a class="nav-link" data-lang="es" href="#severity">Severidad</a>
+  <a class="nav-link" data-lang="es" href="#comorbidities">Comorbilidades</a>
+  <a class="nav-link" data-lang="es" href="#treatment">Tratamiento</a>
+  <a class="nav-link" data-lang="es" href="#life">Vivir con HS</a>
+  <a class="nav-link" data-lang="es" href="#resources">Recursos</a>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-inner">
+    <span class="hero-tag">
+      <span class="inline-lang" data-lang="en">Chronic Inflammatory Skin Disease</span>
+      <span class="inline-lang" data-lang="fr">Maladie cutanée inflammatoire chronique</span>
+      <span class="inline-lang" data-lang="es">Enfermedad inflamatoria crónica de la piel</span>
+    </span>
+    <h1>
+      <span class="inline-lang" data-lang="en">Verneuil's <em>Disease</em></span>
+      <span class="inline-lang" data-lang="fr">La Maladie de <em>Verneuil</em></span>
+      <span class="inline-lang" data-lang="es">La Enfermedad <em>de Verneuil</em></span>
+    </h1>
+    <p class="hero-subtitle">
+      <span class="inline-lang" data-lang="en">Hidradenitis Suppurativa (HS) · Acne Inversa</span>
+      <span class="inline-lang" data-lang="fr">Hidradénite Suppurée · Hidrosadénite Suppurée</span>
+      <span class="inline-lang" data-lang="es">Hidradenitis Supurativa · Acné Inversa</span>
+    </p>
+    <p class="hero-desc">
+      <span class="inline-lang" data-lang="en">A chronic, often misunderstood auto-inflammatory skin disease causing recurring painful lesions. This resource brings together everything known about its causes, symptoms, staging, treatments, and how to live well with the condition.</span>
+      <span class="inline-lang" data-lang="fr">Une maladie cutanée auto-inflammatoire chronique et souvent méconnue, causant des lésions douloureuses récurrentes. Ce guide rassemble tout ce qu'il faut savoir sur ses causes, symptômes, stades, traitements et la vie quotidienne avec cette maladie.</span>
+      <span class="inline-lang" data-lang="es">Una enfermedad cutánea auto-inflamatoria crónica y a menudo incomprendida, que provoca lesiones dolorosas recurrentes. Esta guía reúne todo lo que se sabe sobre sus causas, síntomas, estadios, tratamientos y cómo vivir bien con la enfermedad.</span>
+    </p>
+    <div class="hero-stats">
+      <div class="stat">
+        <span class="stat-num">~1%</span>
+        <span class="stat-label">
+          <span class="inline-lang" data-lang="en">of population</span>
+          <span class="inline-lang" data-lang="fr">de la population</span>
+          <span class="inline-lang" data-lang="es">de la población</span>
+        </span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">8 <span style="font-size:1.2rem">yrs</span></span>
+        <span class="stat-label">
+          <span class="inline-lang" data-lang="en">avg. to diagnose</span>
+          <span class="inline-lang" data-lang="fr">délai diagnostique</span>
+          <span class="inline-lang" data-lang="es">retraso diagnóstico</span>
+        </span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">3×</span>
+        <span class="stat-label">
+          <span class="inline-lang" data-lang="en">more in women</span>
+          <span class="inline-lang" data-lang="fr">plus fréquente ♀</span>
+          <span class="inline-lang" data-lang="es">más en mujeres</span>
+        </span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- OVERVIEW -->
+<section id="overview">
+  <div class="section-inner">
+
+    <!-- EN -->
+    <div data-lang="en">
+      <span class="section-label">What is it</span>
+      <h2>An <em>Overview</em> of the Disease</h2>
+      <p>Verneuil's disease — also known as <strong>Hidradenitis Suppurativa (HS)</strong> or <strong>Acne Inversa</strong> — is a chronic, auto-inflammatory skin condition. It is characterized by recurrent, deep, and painful nodules, abscesses, and tunneling sinus tracts that form in areas of the skin rich in <strong>apocrine sweat glands</strong>: the armpits, groin, anogenital area, under the breasts, and behind the ears.</p>
+      <p>The disease is <strong>not caused by poor hygiene</strong>, is <strong>not contagious</strong>, and is <strong>not primarily an infection</strong> — any bacterial involvement is secondary to the underlying inflammation. It affects all genders, ethnicities, and body types, though it is diagnosed more frequently in women and tends to appear in areas of skin friction or occlusion.</p>
+      <div class="callout">
+        <p><strong>Key distinction:</strong> HS is an inflammatory disease of the hair follicle and apocrine glands — not a bacterial infection. It is driven by immune system dysregulation, and treating it as a simple infection leads to delays in appropriate care.</p>
+      </div>
+      <p>HS typically begins after puberty and rarely appears in prepubescent individuals or after menopause, suggesting a hormonal component. Most patients experience a pattern of <strong>flares and partial remissions</strong> throughout their lives, with the condition frequently progressing if left untreated.</p>
+      <div class="cards">
+        <div class="card"><span class="card-icon">🦠</span><h4>Auto-inflammatory</h4><p>Driven by innate immune system dysregulation, not an external infection.</p></div>
+        <div class="card"><span class="card-icon">🔄</span><h4>Chronic & Recurrent</h4><p>Cycles of flares and remissions; rarely resolves without treatment.</p></div>
+        <div class="card"><span class="card-icon">📍</span><h4>Site-Specific</h4><p>Only affects apocrine gland areas: armpits, groin, anogenital, breasts.</p></div>
+        <div class="card"><span class="card-icon">🔗</span><h4>Systemic Impact</h4><p>Linked to metabolic, gut, joint, and mental health conditions.</p></div>
+      </div>
+    </div>
+
+    <!-- FR -->
+    <div data-lang="fr">
+      <span class="section-label">Qu'est-ce que c'est</span>
+      <h2>Vue d'ensemble <em>de la maladie</em></h2>
+      <p>La maladie de Verneuil — également appelée <strong>hidradénite suppurée (HS)</strong> ou <strong>acné inversée</strong> — est une affection cutanée chronique auto-inflammatoire. Elle se caractérise par des nodules profonds et douloureux récurrents, des abcès et des trajets fistuleux (tunnels) qui se forment dans les zones de la peau riches en <strong>glandes sudoripares apocrines</strong> : aisselles, aines, région anogénitale, sous les seins et derrière les oreilles.</p>
+      <p>La maladie <strong>n'est pas due à un manque d'hygiène</strong>, elle <strong>n'est pas contagieuse</strong> et <strong>n'est pas primitivement infectieuse</strong> — l'implication bactérienne est secondaire à l'inflammation sous-jacente. Elle touche tous les genres, toutes les ethnies et tous les types corporels, bien qu'elle soit plus souvent diagnostiquée chez les femmes.</p>
+      <div class="callout">
+        <p><strong>Point clé :</strong> La maladie de Verneuil est une pathologie inflammatoire du follicule pileux et des glandes apocrines — et non une infection bactérienne. Elle est causée par une dérégulation du système immunitaire. La traiter comme une simple infection entraîne des retards dans la prise en charge appropriée.</p>
+      </div>
+      <p>La maladie débute généralement après la puberté et apparaît rarement avant ou après la ménopause, ce qui suggère une composante hormonale. La plupart des patients connaissent un schéma de <strong>poussées et de rémissions partielles</strong> tout au long de leur vie.</p>
+      <div class="cards">
+        <div class="card"><span class="card-icon">🦠</span><h4>Auto-inflammatoire</h4><p>Causée par une dérégulation du système immunitaire inné, non par une infection externe.</p></div>
+        <div class="card"><span class="card-icon">🔄</span><h4>Chronique et récurrente</h4><p>Cycles de poussées et de rémissions ; disparaît rarement sans traitement.</p></div>
+        <div class="card"><span class="card-icon">📍</span><h4>Zones spécifiques</h4><p>Touche uniquement les zones à glandes apocrines : aisselles, aines, région anogénitale, seins.</p></div>
+        <div class="card"><span class="card-icon">🔗</span><h4>Impact systémique</h4><p>Associée à des conditions métaboliques, digestives, articulaires et psychiatriques.</p></div>
+      </div>
+    </div>
+
+    <!-- ES -->
+    <div data-lang="es">
+      <span class="section-label">Qué es</span>
+      <h2>Descripción <em>general</em></h2>
+      <p>La enfermedad de Verneuil — también conocida como <strong>Hidradenitis Supurativa (HS)</strong> o <strong>Acné Inversa</strong> — es una enfermedad cutánea crónica auto-inflamatoria. Se caracteriza por nódulos profundos y dolorosos recurrentes, abscesos y trayectos fistulosos (túneles) que se forman en las zonas de la piel ricas en <strong>glándulas sudoríparas apocrinas</strong>: axilas, ingles, zona anogenital, bajo los senos y detrás de las orejas.</p>
+      <p>La enfermedad <strong>no está causada por falta de higiene</strong>, <strong>no es contagiosa</strong> y <strong>no es primariamente una infección</strong> — la implicación bacteriana es secundaria a la inflamación subyacente. Afecta a todos los géneros, etnias y tipos corporales, aunque se diagnostica con más frecuencia en mujeres.</p>
+      <div class="callout">
+        <p><strong>Distinción clave:</strong> La HS es una enfermedad inflamatoria del folículo piloso y las glándulas apocrinas, no una infección bacteriana. Es impulsada por una desregulación del sistema inmunitario, y tratarla como una simple infección retrasa la atención adecuada.</p>
+      </div>
+      <p>La HS típicamente comienza después de la pubertad y rara vez aparece antes o después de la menopausia, lo que sugiere un componente hormonal. La mayoría de los pacientes experimentan un patrón de <strong>brotes y remisiones parciales</strong> a lo largo de su vida.</p>
+      <div class="cards">
+        <div class="card"><span class="card-icon">🦠</span><h4>Auto-inflamatoria</h4><p>Impulsada por desregulación del sistema inmunitario innato, no por infección externa.</p></div>
+        <div class="card"><span class="card-icon">🔄</span><h4>Crónica y recurrente</h4><p>Ciclos de brotes y remisiones; raramente se resuelve sin tratamiento.</p></div>
+        <div class="card"><span class="card-icon">📍</span><h4>Zonas específicas</h4><p>Solo afecta zonas con glándulas apocrinas: axilas, ingles, región anogenital, senos.</p></div>
+        <div class="card"><span class="card-icon">🔗</span><h4>Impacto sistémico</h4><p>Vinculada a condiciones metabólicas, digestivas, articulares y de salud mental.</p></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- HISTORY -->
+<section id="history">
+  <div class="section-inner">
+    <div data-lang="en">
+      <span class="section-label">History</span>
+      <h2>The <em>History</em> of a Forgotten Disease</h2>
+      <p>The disease bears the name of the French surgeon <strong>Aristide Auguste Stanislas Verneuil</strong> (1823–1895), Professor of Surgical Pathology at the Paris Faculty of Medicine, who first provided a systematic clinical description of the condition in 1854 and formally published his work in 1867.</p>
+      <div class="history-timeline">
+        <div class="timeline-item"><span class="timeline-year">1854</span><h4>First description</h4><p>Verneuil identifies and describes recurring suppurating inflammations of the skin in axillary and anogenital regions, recognizing them as a distinct clinical entity.</p></div>
+        <div class="timeline-item"><span class="timeline-year">1867</span><h4>Formal publication</h4><p>Verneuil publishes his systematic observations, cementing the condition's recognition in medical literature.</p></div>
+        <div class="timeline-item"><span class="timeline-year">1930s–1980s</span><h4>Apocrine gland theory</h4><p>The disease is long attributed to primary infection or inflammation of apocrine sweat glands — a theory later revised.</p></div>
+        <div class="timeline-item"><span class="timeline-year">1989</span><h4>Follicular origin recognized</h4><p>Research demonstrates that HS begins with follicular occlusion, not glandular infection, shifting the understanding of its pathogenesis.</p></div>
+        <div class="timeline-item"><span class="timeline-year">2015</span><h4>First FDA-approved treatment</h4><p>Adalimumab (Humira) becomes the first biologic approved specifically for moderate-to-severe HS, opening a new treatment era.</p></div>
+        <div class="timeline-item"><span class="timeline-year">2023–2024</span><h4>New biologic approvals</h4><p>Secukinumab (2023) and bimekizumab (2024) are approved, expanding treatment options significantly.</p></div>
+        <div class="timeline-item"><span class="timeline-year">2025</span><h4>Genetic breakthrough</h4><p>Genome-wide studies identify 11 genetic signals including 7 novel ones, pointing to new therapeutic targets in keratinocyte function and inflammation.</p></div>
+      </div>
+    </div>
+    <div data-lang="fr">
+      <span class="section-label">Histoire</span>
+      <h2>L'histoire d'une <em>maladie méconnue</em></h2>
+      <p>La maladie porte le nom du chirurgien français <strong>Aristide Auguste Stanislas Verneuil</strong> (1823–1895), Professeur de pathologie chirurgicale à la Faculté de Médecine de Paris, qui en a fourni la première description clinique systématique en 1854 et a publié ses travaux formels en 1867.</p>
+      <div class="history-timeline">
+        <div class="timeline-item"><span class="timeline-year">1854</span><h4>Première description</h4><p>Verneuil identifie et décrit des inflammations suppurantes récurrentes de la peau dans les régions axillaires et anogénitales, les reconnaissant comme une entité clinique distincte.</p></div>
+        <div class="timeline-item"><span class="timeline-year">1867</span><h4>Publication formelle</h4><p>Verneuil publie ses observations systématiques, ancrant la reconnaissance de la maladie dans la littérature médicale.</p></div>
+        <div class="timeline-item"><span class="timeline-year">Années 1930–1980</span><h4>Théorie des glandes apocrines</h4><p>La maladie est longtemps attribuée à une infection ou inflammation primaire des glandes sudoripares apocrines — une théorie ensuite révisée.</p></div>
+        <div class="timeline-item"><span class="timeline-year">1989</span><h4>Origine folliculaire reconnue</h4><p>Des recherches démontrent que la HS débute par une occlusion folliculaire, et non une infection glandulaire, changeant la compréhension de sa pathogenèse.</p></div>
+        <div class="timeline-item"><span class="timeline-year">2015</span><h4>Premier traitement approuvé</h4><p>L'adalimumab (Humira) devient le premier biologique approuvé pour la HS modérée à sévère, ouvrant une nouvelle ère thérapeutique.</p></div>
+        <div class="timeline-item"><span class="timeline-year">2023–2024</span><h4>Nouvelles approbations biologiques</h4><p>Le sécukinumab (2023) et le bimékizumab (2024) sont approuvés, élargissant considérablement les options thérapeutiques.</p></div>
+        <div class="timeline-item"><span class="timeline-year">2025</span><h4>Avancée génétique</h4><p>Des études pangénomiques identifient 11 signaux génétiques dont 7 nouveaux, pointant vers des cibles thérapeutiques dans la fonction des kératinocytes.</p></div>
+      </div>
+    </div>
+    <div data-lang="es">
+      <span class="section-label">Historia</span>
+      <h2>Historia de una <em>enfermedad olvidada</em></h2>
+      <p>La enfermedad lleva el nombre del cirujano francés <strong>Aristide Auguste Stanislas Verneuil</strong> (1823–1895), Profesor de Patología Quirúrgica en la Facultad de Medicina de París, quien proporcionó la primera descripción clínica sistemática en 1854 y publicó su trabajo formal en 1867.</p>
+      <div class="history-timeline">
+        <div class="timeline-item"><span class="timeline-year">1854</span><h4>Primera descripción</h4><p>Verneuil identifica y describe inflamaciones supurantes recurrentes en las regiones axilares y anogenitales, reconociéndolas como una entidad clínica diferenciada.</p></div>
+        <div class="timeline-item"><span class="timeline-year">1867</span><h4>Publicación formal</h4><p>Verneuil publica sus observaciones sistemáticas, consolidando el reconocimiento de la enfermedad en la literatura médica.</p></div>
+        <div class="timeline-item"><span class="timeline-year">Décadas 1930–1980</span><h4>Teoría de las glándulas apocrinas</h4><p>La enfermedad se atribuye durante mucho tiempo a una infección primaria de las glándulas sudoríparas apocrinas — una teoría revisada posteriormente.</p></div>
+        <div class="timeline-item"><span class="timeline-year">1989</span><h4>Origen folicular reconocido</h4><p>Investigaciones demuestran que la HS comienza con oclusión folicular, no infección glandular, cambiando la comprensión de su patogénesis.</p></div>
+        <div class="timeline-item"><span class="timeline-year">2015</span><h4>Primer tratamiento aprobado</h4><p>El adalimumab (Humira) se convierte en el primer biológico aprobado para HS moderada a grave, abriendo una nueva era de tratamiento.</p></div>
+        <div class="timeline-item"><span class="timeline-year">2023–2024</span><h4>Nuevas aprobaciones biológicas</h4><p>El secukinumab (2023) y el bimekizumab (2024) son aprobados, ampliando significativamente las opciones terapéuticas.</p></div>
+        <div class="timeline-item"><span class="timeline-year">2025</span><h4>Avance genético</h4><p>Estudios a escala genómica identifican 11 señales genéticas, incluyendo 7 nuevas, apuntando a dianas terapéuticas en la función de queratinocitos.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SYMPTOMS -->
+<section id="symptoms">
+  <div class="section-inner">
+    <div data-lang="en">
+      <span class="section-label">Clinical picture</span>
+      <h2>Symptoms and <em>Affected Areas</em></h2>
+      <p>HS produces a characteristic and progressive set of skin lesions. These lesions are <strong>not random</strong> — they appear almost exclusively in areas where apocrine sweat glands are concentrated, and they follow a recognizable developmental sequence.</p>
+      <h3>Types of Lesions</h3>
+      <div class="cards">
+        <div class="card"><span class="card-icon">🔴</span><h4>Inflammatory Nodules</h4><p>Deep, painful, pea-to-walnut-sized lumps under the skin. The earliest stage of HS. May resolve or progress to abscesses.</p></div>
+        <div class="card"><span class="card-icon">💧</span><h4>Abscesses</h4><p>Pus-filled lesions that can rupture, draining foul-smelling fluid. Intensely painful and often warm to the touch.</p></div>
+        <div class="card"><span class="card-icon">〰️</span><h4>Sinus Tracts / Tunnels</h4><p>Interconnected channels under the skin connecting multiple lesion sites. A hallmark of more advanced disease.</p></div>
+        <div class="card"><span class="card-icon">⬜</span><h4>Scars & Fibrosis</h4><p>Rope-like, bridge-like or mesh-like hypertrophic scars from repeated inflammation and healing cycles.</p></div>
+        <div class="card"><span class="card-icon">⚫</span><h4>Open Comedones</h4><p>Double-headed blackhead-like lesions (pseudocomedones) found near lesion areas — a hallmark marker for HS.</p></div>
+      </div>
+      <h3>Where It Appears</h3>
+      <p><strong>Primary (most common) sites:</strong> Axillae (armpits), inguinal folds (groin), anogenital and perineal regions, inframammary folds (under breasts), inner thighs, and buttocks.</p>
+      <p><strong>Atypical (less common) sites:</strong> Face, scalp, neck, retroauricular area (behind the ears), chest.</p>
+      <p>The distribution often differs by sex: axillary involvement is more common in women, while anoperineal involvement is more common in men.</p>
+      <h3>Pain and Discharge</h3>
+      <p>Pain is a constant and defining feature — it may be <strong>severe, burning, and throbbing</strong> even when lesions are not actively draining. Chronic leaking of pus and blood-tinged fluid from tunnels significantly impacts hygiene, clothing, and social life.</p>
+      <div class="callout warning">
+        <p><strong>Important:</strong> A rare but serious long-term complication is squamous cell carcinoma arising from chronic inflammatory lesions, particularly in perineal HS. Any persistent non-healing lesion should be evaluated by a specialist.</p>
+      </div>
+    </div>
+
+    <div data-lang="fr">
+      <span class="section-label">Tableau clinique</span>
+      <h2>Symptômes et <em>zones touchées</em></h2>
+      <p>La maladie de Verneuil produit un ensemble caractéristique et progressif de lésions cutanées. Ces lésions <strong>ne sont pas aléatoires</strong> — elles apparaissent presque exclusivement dans les zones où se concentrent les glandes apocrines, et elles suivent une séquence de développement reconnaissable.</p>
+      <h3>Types de lésions</h3>
+      <div class="cards">
+        <div class="card"><span class="card-icon">🔴</span><h4>Nodules inflammatoires</h4><p>Bosses profondes et douloureuses de la taille d'un petit pois à une noix. Le stade le plus précoce de la HS.</p></div>
+        <div class="card"><span class="card-icon">💧</span><h4>Abcès</h4><p>Lésions remplies de pus pouvant se rompre et drainer un liquide malodorant. Extrêmement douloureux.</p></div>
+        <div class="card"><span class="card-icon">〰️</span><h4>Fistules / Tunnels</h4><p>Canaux sous-cutanés reliant plusieurs sites lésionnels. Signe caractéristique des formes avancées.</p></div>
+        <div class="card"><span class="card-icon">⬜</span><h4>Cicatrices et fibrose</h4><p>Cicatrices hypertrophiques en corde ou en pont issues des cycles répétés d'inflammation et de guérison.</p></div>
+        <div class="card"><span class="card-icon">⚫</span><h4>Comédons ouverts</h4><p>Lésions ressemblant à des points noirs à double tête (pseudocomédons), marqueur caractéristique de la HS.</p></div>
+      </div>
+      <h3>Zones concernées</h3>
+      <p><strong>Sites principaux (les plus fréquents) :</strong> Aisselles, plis inguinaux, régions anogénitale et périnéale, pli sous-mammaire, faces internes des cuisses et fesses.</p>
+      <p><strong>Sites atypiques (moins fréquents) :</strong> Visage, cuir chevelu, cou, zone rétroauriculaire (derrière les oreilles), poitrine.</p>
+      <p>La localisation varie selon le sexe : les aisselles sont plus souvent touchées chez la femme, tandis que la région anopérinéale est plus fréquente chez l'homme.</p>
+      <h3>Douleur et écoulements</h3>
+      <p>La douleur est une caractéristique constante et définissante — elle peut être <strong>intense, brûlante et pulsatile</strong> même lorsque les lésions ne draient pas activement. L'écoulement chronique de pus et de liquide sanguinolent impacte considérablement l'hygiène, l'habillement et la vie sociale.</p>
+      <div class="callout warning">
+        <p><strong>Important :</strong> Une complication rare mais grave à long terme est le carcinome épidermoïde survenant sur des lésions inflammatoires chroniques, notamment dans la HS périnéale. Toute lésion persistante ne guérissant pas doit être évaluée par un spécialiste.</p>
+      </div>
+    </div>
+
+    <div data-lang="es">
+      <span class="section-label">Cuadro clínico</span>
+      <h2>Síntomas y <em>zonas afectadas</em></h2>
+      <p>La HS produce un conjunto característico y progresivo de lesiones cutáneas. Estas lesiones <strong>no son aleatorias</strong> — aparecen casi exclusivamente en zonas donde se concentran las glándulas apocrinas, y siguen una secuencia de desarrollo reconocible.</p>
+      <h3>Tipos de lesiones</h3>
+      <div class="cards">
+        <div class="card"><span class="card-icon">🔴</span><h4>Nódulos inflamatorios</h4><p>Bultos profundos y dolorosos del tamaño de un guisante a una nuez. La etapa más temprana de la HS.</p></div>
+        <div class="card"><span class="card-icon">💧</span><h4>Abscesos</h4><p>Lesiones llenas de pus que pueden reventar, drenando líquido maloliente. Extremadamente dolorosos.</p></div>
+        <div class="card"><span class="card-icon">〰️</span><h4>Trayectos fistulosos / Túneles</h4><p>Canales subcutáneos que conectan múltiples sitios lesionales. Marca característica de la enfermedad avanzada.</p></div>
+        <div class="card"><span class="card-icon">⬜</span><h4>Cicatrices y fibrosis</h4><p>Cicatrices hipertróficas en cuerda o puente, resultado de ciclos repetidos de inflamación y curación.</p></div>
+        <div class="card"><span class="card-icon">⚫</span><h4>Comedones abiertos</h4><p>Lesiones similares a puntos negros de doble cabeza (pseudocomedones), marcador característico de la HS.</p></div>
+      </div>
+      <h3>Dónde aparece</h3>
+      <p><strong>Zonas primarias (más comunes):</strong> Axilas, pliegues inguinales, región anogenital y perineal, pliegue inframamario, cara interna de muslos y glúteos.</p>
+      <p><strong>Zonas atípicas (menos comunes):</strong> Cara, cuero cabelludo, cuello, zona retroauricular (detrás de las orejas), pecho.</p>
+      <h3>Dolor y secreción</h3>
+      <p>El dolor es una característica constante y definitoria — puede ser <strong>grave, ardiente y pulsátil</strong> incluso cuando las lesiones no están drenando activamente. El drenaje crónico de pus y líquido sanguinolento impacta significativamente la higiene, la ropa y la vida social.</p>
+      <div class="callout warning">
+        <p><strong>Importante:</strong> Una complicación rara pero grave a largo plazo es el carcinoma espinocelular que surge de lesiones inflamatorias crónicas, particularmente en la HS perineal. Cualquier lesión persistente que no cicatriza debe ser evaluada por un especialista.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CAUSES -->
+<section id="causes">
+  <div class="section-inner">
+    <div data-lang="en">
+      <span class="section-label">Etiology</span>
+      <h2>Causes and <em>Risk Factors</em></h2>
+      <p>The exact cause of HS remains incompletely understood, but research has established it is a <strong>multifactorial</strong> disease involving immunological, genetic, microbiological, hormonal, and lifestyle factors.</p>
+      <h3>The Core Mechanism</h3>
+      <p>HS begins with <strong>follicular hyperkeratosis and occlusion</strong>: abnormal keratinization causes hair follicles to become blocked. This leads to rupture of the follicular wall, spilling contents into the surrounding dermis and triggering a powerful inflammatory cascade. The immune system — particularly the <strong>innate immune pathway</strong> — becomes chronically activated, producing elevated levels of pro-inflammatory cytokines including <strong>TNF-α, IL-1β, IL-17, and IL-12/23</strong>.</p>
+      <h3>Genetic Factors</h3>
+      <p>HS has a strong genetic component. Up to <strong>40% of patients</strong> have a positive family history. Key genetic findings include:</p>
+      <ul style="margin-left:1.5rem;margin-bottom:1.2rem;color:#3a3a3a;line-height:2;font-weight:300">
+        <li>Mutations in the <strong>γ-secretase complex genes</strong> (particularly <em>NCSTN, PSENEN, PSEN1</em>) are found in familial forms</li>
+        <li>A 2025 genome-wide study identified <strong>11 genetic signals</strong> (7 novel), including loci near <em>SOX9</em> and <em>KLF5</em>, linking HS to keratinocyte regulation and other inflammatory diseases</li>
+        <li>Genetic links to psoriasis, inflammatory bowel disease, and polycystic ovary syndrome (PCOS)</li>
+      </ul>
+      <h3>Established Risk Factors</h3>
+      <div class="cards">
+        <div class="card"><span class="card-icon">🚬</span><h4>Smoking</h4><p>The strongest modifiable risk factor. Smoking is associated with increased severity and worse outcomes. Quitting smoking can improve prognosis.</p></div>
+        <div class="card"><span class="card-icon">⚖️</span><h4>Obesity</h4><p>Higher BMI correlates with disease severity. Friction and occlusion worsen inflammation in skin folds. Weight loss can reduce symptom burden.</p></div>
+        <div class="card"><span class="card-icon">🧬</span><h4>Family History</h4><p>A significant proportion of patients have a first-degree relative with HS, confirming a heritable component.</p></div>
+        <div class="card"><span class="card-icon">⚡</span><h4>Hormonal Factors</h4><p>Post-pubertal onset, premenstrual flares in women, and improvement after menopause all suggest androgen/hormonal influence.</p></div>
+        <div class="card"><span class="card-icon">🦠</span><h4>Skin Microbiome</h4><p>Dysbiosis of the skin microbiome — including Staphylococcus, Streptococcus, and anaerobic bacteria — plays a secondary but important role in sustaining chronic inflammation.</p></div>
+        <div class="card"><span class="card-icon">🔬</span><h4>Immune Dysregulation</h4><p>Overactivation of the inflammasome (particularly NLRP3) and aberrant Th17/Th1 responses drive persistent, destructive inflammation.</p></div>
+      </div>
+    </div>
+
+    <div data-lang="fr">
+      <span class="section-label">Étiologie</span>
+      <h2>Causes et <em>facteurs de risque</em></h2>
+      <p>La cause exacte de la maladie de Verneuil reste incomplètement comprise, mais la recherche a établi qu'il s'agit d'une maladie <strong>multifactorielle</strong> impliquant des facteurs immunologiques, génétiques, microbiologiques, hormonaux et liés au mode de vie.</p>
+      <h3>Le mécanisme central</h3>
+      <p>La HS débute par une <strong>hyperkératose folliculaire et une occlusion</strong> : une kératinisation anormale bloque les follicules pileux. Cela entraîne la rupture de la paroi folliculaire, déversant son contenu dans le derme environnant et déclenchant une puissante cascade inflammatoire. Le système immunitaire — en particulier la <strong>voie immunitaire innée</strong> — devient chroniquement activé, produisant des niveaux élevés de cytokines pro-inflammatoires : <strong>TNF-α, IL-1β, IL-17 et IL-12/23</strong>.</p>
+      <h3>Facteurs génétiques</h3>
+      <p>La HS a une forte composante génétique. Jusqu'à <strong>40 % des patients</strong> ont des antécédents familiaux positifs. Les mutations des <strong>gènes du complexe γ-sécrétase</strong> (notamment <em>NCSTN, PSENEN, PSEN1</em>) sont retrouvées dans les formes familiales. Une étude pangénomique de 2025 a identifié 11 signaux génétiques dont 7 nouveaux, reliant la HS à la régulation des kératinocytes et à d'autres maladies inflammatoires.</p>
+      <h3>Facteurs de risque établis</h3>
+      <div class="cards">
+        <div class="card"><span class="card-icon">🚬</span><h4>Tabagisme</h4><p>Le principal facteur de risque modifiable. Le tabac est associé à une plus grande sévérité. Le sevrage tabagique peut améliorer le pronostic.</p></div>
+        <div class="card"><span class="card-icon">⚖️</span><h4>Obésité</h4><p>Un IMC élevé est corrélé à la sévérité. La friction et l'occlusion dans les plis aggravent l'inflammation. La perte de poids peut réduire les symptômes.</p></div>
+        <div class="card"><span class="card-icon">🧬</span><h4>Antécédents familiaux</h4><p>Une proportion significative de patients a un proche au premier degré atteint de HS, confirmant une composante héréditaire.</p></div>
+        <div class="card"><span class="card-icon">⚡</span><h4>Facteurs hormonaux</h4><p>L'apparition post-pubertaire, les poussées prémenstruelles et l'amélioration après la ménopause suggèrent une influence hormonale.</p></div>
+        <div class="card"><span class="card-icon">🦠</span><h4>Microbiome cutané</h4><p>La dysbiose du microbiome cutané joue un rôle secondaire mais important dans le maintien de l'inflammation chronique.</p></div>
+        <div class="card"><span class="card-icon">🔬</span><h4>Dérégulation immunitaire</h4><p>La suractivation de l'inflammasome (NLRP3) et des réponses Th17/Th1 aberrantes alimentent une inflammation persistante et destructrice.</p></div>
+      </div>
+    </div>
+
+    <div data-lang="es">
+      <span class="section-label">Etiología</span>
+      <h2>Causas y <em>factores de riesgo</em></h2>
+      <p>La causa exacta de la HS sigue siendo incompletamente comprendida, pero la investigación ha establecido que es una enfermedad <strong>multifactorial</strong> que involucra factores inmunológicos, genéticos, microbiológicos, hormonales y de estilo de vida.</p>
+      <h3>El mecanismo central</h3>
+      <p>La HS comienza con <strong>hiperqueratosis folicular y oclusión</strong>: una queratinización anormal bloquea los folículos pilosos. Esto lleva a la ruptura de la pared folicular, derramando su contenido en la dermis circundante y desencadenando una potente cascada inflamatoria. El sistema inmunitario — particularmente la <strong>vía inmunitaria innata</strong> — se activa de forma crónica, produciendo niveles elevados de citoquinas proinflamatorias: <strong>TNF-α, IL-1β, IL-17 e IL-12/23</strong>.</p>
+      <h3>Factores genéticos</h3>
+      <p>La HS tiene un fuerte componente genético. Hasta el <strong>40% de los pacientes</strong> tiene antecedentes familiares positivos. Las mutaciones en los <strong>genes del complejo γ-secretasa</strong> (especialmente <em>NCSTN, PSENEN, PSEN1</em>) se encuentran en formas familiares. Un estudio genómico de 2025 identificó 11 señales genéticas (7 nuevas), vinculando la HS a la regulación de queratinocitos.</p>
+      <h3>Factores de riesgo establecidos</h3>
+      <div class="cards">
+        <div class="card"><span class="card-icon">🚬</span><h4>Tabaquismo</h4><p>El principal factor de riesgo modificable. Asociado con mayor severidad. Dejar de fumar puede mejorar el pronóstico.</p></div>
+        <div class="card"><span class="card-icon">⚖️</span><h4>Obesidad</h4><p>Mayor IMC correlaciona con severidad de la enfermedad. La fricción y oclusión en los pliegues empeoran la inflamación.</p></div>
+        <div class="card"><span class="card-icon">🧬</span><h4>Historia familiar</h4><p>Una proporción significativa de pacientes tiene un familiar de primer grado con HS, confirmando un componente hereditario.</p></div>
+        <div class="card"><span class="card-icon">⚡</span><h4>Factores hormonales</h4><p>El inicio pospuberal, los brotes premenstruales y la mejoría tras la menopausia sugieren influencia hormonal/androgénica.</p></div>
+        <div class="card"><span class="card-icon">🦠</span><h4>Microbioma cutáneo</h4><p>La disbiosis del microbioma cutáneo desempeña un papel secundario pero importante en el mantenimiento de la inflamación crónica.</p></div>
+        <div class="card"><span class="card-icon">🔬</span><h4>Desregulación inmune</h4><p>La sobreactivación del inflamasoma (NLRP3) y respuestas Th17/Th1 aberrantes impulsan una inflamación persistente y destructiva.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DIAGNOSIS -->
+<section id="diagnosis">
+  <div class="section-inner">
+    <div data-lang="en">
+      <span class="section-label">Diagnosis</span>
+      <h2>How Is It <em>Diagnosed?</em></h2>
+      <p>The diagnosis of HS is <strong>entirely clinical</strong> — there is no blood test, imaging, or biopsy required to make the diagnosis. It rests on three criteria, all of which must be present:</p>
+      <div class="callout info">
+        <p><strong>The 3 diagnostic criteria:</strong><br>
+        1. <strong>Typical lesions:</strong> deep painful nodules, abscesses, sinus tracts, bridging scars, and open comedones<br>
+        2. <strong>Typical locations:</strong> axillary, inguinal, anogenital, inframammary areas (or atypical: face, neck, scalp)<br>
+        3. <strong>Recurrence:</strong> at least 2 flares in 6 months</p>
+      </div>
+      <h3>Why Is Diagnosis So Delayed?</h3>
+      <p>Despite clear criteria, the <strong>average diagnostic delay is approximately 8 years</strong>. Contributing factors include:</p>
+      <ul style="margin-left:1.5rem;margin-bottom:1.2rem;color:#3a3a3a;line-height:2;font-weight:300">
+        <li>The disease is often mistaken for recurrent boils, folliculitis, or abscesses</li>
+        <li>Patients frequently feel ashamed and delay seeking care due to the intimate location of lesions</li>
+        <li>Many general practitioners are unfamiliar with the condition</li>
+        <li>The disease is frequently treated as a simple bacterial infection</li>
+      </ul>
+      <h3>Complementary Investigations</h3>
+      <p>While not required for diagnosis, the following may help evaluate severity and guide treatment: <strong>ultrasound</strong> (to detect deep sinus tracts and subclinical disease), <strong>bacteriological swabs</strong> (to identify secondary bacterial flora), and <strong>blood work</strong> (inflammatory markers such as CRP, metabolic panel for comorbidities).</p>
+    </div>
+    <div data-lang="fr">
+      <span class="section-label">Diagnostic</span>
+      <h2>Comment est-elle <em>diagnostiquée ?</em></h2>
+      <p>Le diagnostic de la maladie de Verneuil est <strong>purement clinique</strong> — aucune prise de sang, imagerie ou biopsie n'est nécessaire. Il repose sur trois critères, tous devant être présents :</p>
+      <div class="callout info">
+        <p><strong>Les 3 critères diagnostiques :</strong><br>
+        1. <strong>Lésions typiques :</strong> nodules profonds douloureux, abcès, fistules, cicatrices en pont, comédons ouverts<br>
+        2. <strong>Localisations typiques :</strong> axillaires, inguinales, anogénitales, sous-mammaires (ou atypiques : visage, cou, cuir chevelu)<br>
+        3. <strong>Récidive :</strong> au moins 2 poussées en 6 mois</p>
+      </div>
+      <h3>Pourquoi le diagnostic est-il si tardif ?</h3>
+      <p>Malgré des critères clairs, le <strong>délai diagnostique moyen est d'environ 8 ans</strong>. Les facteurs contributifs incluent : la confusion fréquente avec des furoncles récidivants ou une folliculite ; la honte ressentie par les patients ; la méconnaissance de la maladie chez de nombreux médecins généralistes ; et le traitement habituel comme une simple infection bactérienne.</p>
+      <h3>Examens complémentaires</h3>
+      <p>Bien que non nécessaires au diagnostic, les examens suivants peuvent aider à évaluer la sévérité : <strong>échographie</strong> (détection de fistules profondes), <strong>prélèvements bactériologiques</strong>, et <strong>bilan biologique</strong> (marqueurs inflammatoires, bilan métabolique).</p>
+    </div>
+    <div data-lang="es">
+      <span class="section-label">Diagnóstico</span>
+      <h2>¿Cómo se <em>diagnostica?</em></h2>
+      <p>El diagnóstico de la HS es <strong>puramente clínico</strong> — no se requiere análisis de sangre, imagen ni biopsia. Se basa en tres criterios, todos los cuales deben estar presentes:</p>
+      <div class="callout info">
+        <p><strong>Los 3 criterios diagnósticos:</strong><br>
+        1. <strong>Lesiones típicas:</strong> nódulos profundos dolorosos, abscesos, trayectos fistulosos, cicatrices en puente, comedones abiertos<br>
+        2. <strong>Localización típica:</strong> axilar, inguinal, anogenital, inframamaria (o atípica: cara, cuello, cuero cabelludo)<br>
+        3. <strong>Recurrencia:</strong> al menos 2 brotes en 6 meses</p>
+      </div>
+      <h3>¿Por qué el diagnóstico se retrasa tanto?</h3>
+      <p>A pesar de criterios claros, el <strong>retraso diagnóstico medio es de aproximadamente 8 años</strong>. Los factores incluyen: confusión frecuente con forúnculos recurrentes o foliculitis; vergüenza del paciente por la localización íntima; desconocimiento de muchos médicos generales; y tratamiento habitual como infección bacteriana simple.</p>
+      <h3>Investigaciones complementarias</h3>
+      <p>Aunque no requeridas para el diagnóstico, la <strong>ecografía</strong> (para detectar trayectos profundos), los <strong>cultivos bacteriológicos</strong> y la <strong>analítica sanguínea</strong> (marcadores inflamatorios, panel metabólico) pueden ayudar a evaluar la severidad y guiar el tratamiento.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SEVERITY -->
+<section id="severity">
+  <div class="section-inner">
+    <div data-lang="en">
+      <span class="section-label">Staging</span>
+      <h2>Measuring <em>Disease Severity</em></h2>
+      <p>Several validated tools exist to assess HS severity, which is critical for guiding treatment decisions.</p>
+      <h3>The Hurley Staging System</h3>
+      <p>The most widely used classification, dividing HS into three stages:</p>
+      <div class="severity-grid">
+        <div class="severity-card">
+          <div class="severity-header"><span class="severity-num">I</span></div>
+          <div class="severity-body"><h4>Mild</h4><p>Solitary or multiple abscesses, no sinus tracts or scarring. Lesions resolve and recur independently.</p></div>
+        </div>
+        <div class="severity-card">
+          <div class="severity-header"><span class="severity-num">II</span></div>
+          <div class="severity-body"><h4>Moderate</h4><p>Recurrent abscesses with sinus tract formation and scarring. Single or multiple separated lesions. Wide-apart recurrences.</p></div>
+        </div>
+        <div class="severity-card">
+          <div class="severity-header"><span class="severity-num">III</span></div>
+          <div class="severity-body"><h4>Severe</h4><p>Diffuse or near-diffuse involvement, multiple interconnected tracts and abscesses across an entire area. Extensive and disfiguring scarring.</p></div>
+        </div>
+      </div>
+      <h3>The IHS4 Score</h3>
+      <p>A more dynamic tool that counts active lesions (nodules, abscesses, draining tunnels) to calculate a numeric score. Score ≤3 = mild, 4–10 = moderate, ≥11 = severe. Allows real-time tracking of disease evolution and treatment response.</p>
+      <h3>Other Scoring Tools</h3>
+      <p>The <strong>HiSCR</strong> (Hidradenitis Suppurativa Clinical Response) measures treatment response in clinical trials. The <strong>DLQI</strong> (Dermatology Life Quality Index) captures quality-of-life impact. The <strong>modified Sartorius score</strong> and <strong>NRS pain scale</strong> complement full assessment.</p>
+    </div>
+    <div data-lang="fr">
+      <span class="section-label">Stades</span>
+      <h2>Évaluation de la <em>sévérité</em></h2>
+      <p>Plusieurs outils validés permettent d'évaluer la sévérité de la HS, ce qui est crucial pour orienter les décisions thérapeutiques.</p>
+      <h3>La classification de Hurley</h3>
+      <div class="severity-grid">
+        <div class="severity-card">
+          <div class="severity-header"><span class="severity-num">I</span></div>
+          <div class="severity-body"><h4>Légère</h4><p>Abcès isolés ou multiples, sans fistules ni cicatrices. Les lésions guérissent et récidivent indépendamment.</p></div>
+        </div>
+        <div class="severity-card">
+          <div class="severity-header"><span class="severity-num">II</span></div>
+          <div class="severity-body"><h4>Modérée</h4><p>Abcès récurrents avec formation de fistules et cicatrices. Lésions séparées, récidives espacées.</p></div>
+        </div>
+        <div class="severity-card">
+          <div class="severity-header"><span class="severity-num">III</span></div>
+          <div class="severity-body"><h4>Sévère</h4><p>Atteinte diffuse avec de multiples trajets interconnectés et abcès sur toute une région. Cicatrices étendues et défigurantes.</p></div>
+        </div>
+      </div>
+      <h3>Le score IHS4</h3>
+      <p>Un outil plus dynamique qui compte les lésions actives (nodules, abcès, fistules drainantes) pour calculer un score numérique. Score ≤3 = légère, 4–10 = modérée, ≥11 = sévère. Permet un suivi en temps réel de l'évolution et de la réponse au traitement.</p>
+      <h3>Autres outils d'évaluation</h3>
+      <p>Le <strong>HiSCR</strong> mesure la réponse thérapeutique dans les essais cliniques. Le <strong>DLQI</strong> capture l'impact sur la qualité de vie. Le <strong>score de Sartorius modifié</strong> et <strong>l'EVA douleur</strong> complètent l'évaluation.</p>
+    </div>
+    <div data-lang="es">
+      <span class="section-label">Estadios</span>
+      <h2>Medición de la <em>severidad</em></h2>
+      <p>Existen varias herramientas validadas para evaluar la severidad de la HS, lo que es fundamental para guiar las decisiones de tratamiento.</p>
+      <h3>La clasificación de Hurley</h3>
+      <div class="severity-grid">
+        <div class="severity-card">
+          <div class="severity-header"><span class="severity-num">I</span></div>
+          <div class="severity-body"><h4>Leve</h4><p>Abscesos solitarios o múltiples, sin trayectos fistulosos ni cicatrices. Las lesiones se resuelven y recurren de forma independiente.</p></div>
+        </div>
+        <div class="severity-card">
+          <div class="severity-header"><span class="severity-num">II</span></div>
+          <div class="severity-body"><h4>Moderada</h4><p>Abscesos recurrentes con formación de trayectos fistulosos y cicatrices. Lesiones separadas, recurrencias espaciadas.</p></div>
+        </div>
+        <div class="severity-card">
+          <div class="severity-header"><span class="severity-num">III</span></div>
+          <div class="severity-body"><h4>Grave</h4><p>Afectación difusa con múltiples trayectos interconectados y abscesos en toda una región. Cicatrices extensas y desfigurantes.</p></div>
+        </div>
+      </div>
+      <h3>La puntuación IHS4</h3>
+      <p>Una herramienta más dinámica que cuenta las lesiones activas (nódulos, abscesos, túneles drenantes) para calcular una puntuación numérica. Puntuación ≤3 = leve, 4–10 = moderada, ≥11 = grave. Permite el seguimiento en tiempo real de la evolución y la respuesta al tratamiento.</p>
+      <h3>Otras herramientas de evaluación</h3>
+      <p>El <strong>HiSCR</strong> mide la respuesta al tratamiento en ensayos clínicos. El <strong>DLQI</strong> captura el impacto en la calidad de vida. La <strong>escala de Sartorius modificada</strong> y la <strong>EVA de dolor</strong> complementan la evaluación completa.</p>
+    </div>
+  </div>
+</section>
+
+<!-- COMORBIDITIES -->
+<section id="comorbidities">
+  <div class="section-inner">
+    <div data-lang="en">
+      <span class="section-label">Associated conditions</span>
+      <h2>Comorbidities and <em>Systemic Associations</em></h2>
+      <p>HS is not merely a skin disease. It is associated with a wide range of systemic conditions, reflecting its nature as a chronic inflammatory condition affecting multiple organ systems. This is why management often requires an <strong>interdisciplinary approach</strong>.</p>
+      <div class="comorbid-list">
+        <span class="comorbid-tag">Type 2 Diabetes</span><span class="comorbid-tag">Metabolic Syndrome</span><span class="comorbid-tag">Obesity</span><span class="comorbid-tag">Polycystic Ovary Syndrome (PCOS)</span><span class="comorbid-tag">Crohn's Disease</span><span class="comorbid-tag">Ulcerative Colitis</span><span class="comorbid-tag">Psoriasis</span><span class="comorbid-tag">Acne Vulgaris</span><span class="comorbid-tag">Spondyloarthropathy</span><span class="comorbid-tag">Follicular Occlusion Tetrad</span><span class="comorbid-tag">Depression</span><span class="comorbid-tag">Anxiety</span><span class="comorbid-tag">Anemia of Chronic Disease</span><span class="comorbid-tag">Elevated CRP</span><span class="comorbid-tag">Cardiovascular Risk</span><span class="comorbid-tag">Squamous Cell Carcinoma (rare)</span>
+      </div>
+      <h3>Mental Health</h3>
+      <p>The psychological burden of HS is enormous. The rate of <strong>clinical depression</strong> in HS patients has been reported at up to <strong>26%</strong>. Anxiety, social isolation, sexual dysfunction, reduced professional performance, and severe impairment of quality of life are common. HS is considered to have one of the most damaging impacts on quality of life of any skin condition.</p>
+      <div class="callout warning">
+        <p><strong>Important:</strong> Suicidal ideation has been reported in patients with severe HS. Mental health screening should be a routine part of HS management. If you or someone you know is struggling, please reach out to a mental health professional or crisis line.</p>
+      </div>
+      <h3>Inflammatory Bowel Disease</h3>
+      <p>HS shares genetic and immunological pathways with <strong>Crohn's disease</strong> in particular. Patients with HS have a significantly higher risk of IBD, and the two conditions can coexist and influence each other's management — notably, some biologics (particularly anti-TNF agents) treat both.</p>
+    </div>
+    <div data-lang="fr">
+      <span class="section-label">Maladies associées</span>
+      <h2>Comorbidités et <em>associations systémiques</em></h2>
+      <p>La maladie de Verneuil n'est pas uniquement une maladie de peau. Elle est associée à un large éventail de pathologies systémiques, reflétant sa nature d'affection inflammatoire chronique touchant plusieurs systèmes organiques. C'est pourquoi sa prise en charge nécessite souvent une <strong>approche pluridisciplinaire</strong>.</p>
+      <div class="comorbid-list">
+        <span class="comorbid-tag">Diabète de type 2</span><span class="comorbid-tag">Syndrome métabolique</span><span class="comorbid-tag">Obésité</span><span class="comorbid-tag">Syndrome des ovaires polykystiques</span><span class="comorbid-tag">Maladie de Crohn</span><span class="comorbid-tag">Rectocolite hémorragique</span><span class="comorbid-tag">Psoriasis</span><span class="comorbid-tag">Acné vulgaire</span><span class="comorbid-tag">Spondylarthropathie</span><span class="comorbid-tag">Tétrade d'occlusion folliculaire</span><span class="comorbid-tag">Dépression</span><span class="comorbid-tag">Anxiété</span><span class="comorbid-tag">Anémie inflammatoire</span><span class="comorbid-tag">CRP élevée</span><span class="comorbid-tag">Risque cardiovasculaire</span><span class="comorbid-tag">Carcinome épidermoïde (rare)</span>
+      </div>
+      <h3>Santé mentale</h3>
+      <p>Le fardeau psychologique de la HS est immense. Le taux de <strong>dépression clinique</strong> chez les patients atteints de HS peut atteindre <strong>26 %</strong>. L'anxiété, l'isolement social, les troubles sexuels, la diminution des performances professionnelles et une altération sévère de la qualité de vie sont fréquents. La HS est considérée comme ayant l'un des impacts les plus dévastateurs sur la qualité de vie parmi toutes les dermatoses.</p>
+      <div class="callout warning">
+        <p><strong>Important :</strong> Des idées suicidaires ont été rapportées chez des patients atteints de HS sévère. Le dépistage de la santé mentale doit faire partie intégrante de la prise en charge. Si vous ou quelqu'un que vous connaissez souffrez, contactez un professionnel de santé mentale ou un numéro d'urgence.</p>
+      </div>
+      <h3>Maladies inflammatoires chroniques de l'intestin</h3>
+      <p>La HS partage des voies génétiques et immunologiques avec la <strong>maladie de Crohn</strong> en particulier. Les patients atteints de HS ont un risque significativement plus élevé de MICI. Certains biologiques (notamment les anti-TNF) traitent les deux pathologies.</p>
+    </div>
+    <div data-lang="es">
+      <span class="section-label">Enfermedades asociadas</span>
+      <h2>Comorbilidades y <em>asociaciones sistémicas</em></h2>
+      <p>La HS no es simplemente una enfermedad de la piel. Está asociada a una amplia gama de condiciones sistémicas, lo que refleja su naturaleza como enfermedad inflamatoria crónica que afecta múltiples sistemas orgánicos. Por ello, su manejo suele requerir un <strong>enfoque interdisciplinar</strong>.</p>
+      <div class="comorbid-list">
+        <span class="comorbid-tag">Diabetes tipo 2</span><span class="comorbid-tag">Síndrome metabólico</span><span class="comorbid-tag">Obesidad</span><span class="comorbid-tag">Síndrome de ovario poliquístico</span><span class="comorbid-tag">Enfermedad de Crohn</span><span class="comorbid-tag">Colitis ulcerosa</span><span class="comorbid-tag">Psoriasis</span><span class="comorbid-tag">Acné vulgar</span><span class="comorbid-tag">Espondiloartropatía</span><span class="comorbid-tag">Tétrada de oclusión folicular</span><span class="comorbid-tag">Depresión</span><span class="comorbid-tag">Ansiedad</span><span class="comorbid-tag">Anemia crónica</span><span class="comorbid-tag">PCR elevada</span><span class="comorbid-tag">Riesgo cardiovascular</span><span class="comorbid-tag">Carcinoma espinocelular (raro)</span>
+      </div>
+      <h3>Salud mental</h3>
+      <p>La carga psicológica de la HS es enorme. La tasa de <strong>depresión clínica</strong> en pacientes con HS puede alcanzar el <strong>26%</strong>. La ansiedad, el aislamiento social, la disfunción sexual, la reducción del rendimiento profesional y el deterioro severo de la calidad de vida son comunes.</p>
+      <div class="callout warning">
+        <p><strong>Importante:</strong> Se han reportado ideaciones suicidas en pacientes con HS grave. La evaluación de salud mental debe ser parte rutinaria del manejo de la HS. Si usted o alguien que conoce está sufriendo, por favor contacte a un profesional de salud mental.</p>
+      </div>
+      <h3>Enfermedad inflamatoria intestinal</h3>
+      <p>La HS comparte vías genéticas e inmunológicas con la <strong>enfermedad de Crohn</strong> en particular. Los pacientes con HS tienen un riesgo significativamente mayor de EII. Algunos biológicos (especialmente los anti-TNF) tratan ambas condiciones.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TREATMENT -->
+<section id="treatment">
+  <div class="section-inner">
+    <div data-lang="en">
+      <span class="section-label">Management</span>
+      <h2>Treatment: A <em>Step-by-Step</em> Approach</h2>
+      <p>There is currently <strong>no cure</strong> for HS, but treatment can dramatically reduce symptoms, slow progression, and improve quality of life. Treatment is tailored to disease severity and combines lifestyle modifications, topical therapies, systemic medications, and surgery.</p>
+      <h3>Lifestyle Modifications (All Stages)</h3>
+      <div class="treatment-grid">
+        <div class="treatment-item"><span class="t-label">Priority intervention</span><h4>Smoking Cessation</h4><p>The most impactful lifestyle change. Stopping smoking is associated with measurable improvement in disease activity and should be encouraged in all patients.</p></div>
+        <div class="treatment-item"><span class="t-label">Adjunct therapy</span><h4>Weight Management</h4><p>Achieving and maintaining a healthy weight reduces mechanical friction and systemic inflammation. Even modest weight loss can lead to meaningful improvement.</p></div>
+        <div class="treatment-item"><span class="t-label">Skin care</span><h4>Hygiene &amp; Wound Care</h4><p>Gentle skin care with antiseptic washes (chlorhexidine, zinc), loose-fitting clothing to reduce friction, and careful wound hygiene for draining lesions.</p></div>
+        <div class="treatment-item"><span class="t-label">Trigger avoidance</span><h4>Dietary Adjustments</h4><p>Some patients report improvement by reducing dairy, refined sugar, or high-glycemic foods, though evidence is not yet conclusive. Anti-inflammatory diets are under investigation.</p></div>
+      </div>
+      <h3>Topical &amp; Local Treatments (Mild Disease)</h3>
+      <div class="treatment-grid">
+        <div class="treatment-item"><span class="t-label">First-line topical</span><h4>Topical Clindamycin 1%</h4><p>Applied twice daily to affected areas. Reduces bacterial load and secondary infection. Well-tolerated for mild-to-moderate localized HS.</p></div>
+        <div class="treatment-item"><span class="t-label">Topical anti-inflammatory</span><h4>Resorcinol 15%</h4><p>Applied to individual nodules and abscesses. Has demonstrated effectiveness in reducing pain and lesion duration in mild-to-moderate HS.</p></div>
+      </div>
+      <h3>Systemic Antibiotics (Mild–Moderate)</h3>
+      <p>Used primarily for their <strong>anti-inflammatory</strong> properties rather than antibacterial ones. Common regimens include:</p>
+      <ul style="margin-left:1.5rem;margin-bottom:1.2rem;color:#3a3a3a;line-height:2;font-weight:300">
+        <li><strong>Tetracyclines</strong> (doxycycline, lymecycline): first-line oral option for mild-to-moderate disease</li>
+        <li><strong>Clindamycin + Rifampicin</strong> combination: for moderate disease; typical course of 10–12 weeks</li>
+        <li><strong>Dapsone, metronidazole, co-trimoxazole:</strong> used in specific cases with anaerobic microbial profiles</li>
+      </ul>
+      <h3>Hormonal Therapies (Women)</h3>
+      <p>In women with premenstrual flares or androgen-sensitive disease, <strong>combined oral contraceptives</strong>, <strong>spironolactone</strong>, and <strong>cyproterone acetate</strong> (where available) can reduce disease activity.</p>
+      <h3>Biologics — The Cutting Edge (Moderate–Severe)</h3>
+      <table class="bio-table">
+        <thead>
+          <tr><th>Drug</th><th>Target</th><th>Approval</th><th>Notes</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Adalimumab (Humira)</td><td>Anti-TNF-α</td><td><span class="approved-badge">FDA 2015 · EMA 2015</span></td><td>First approved biologic for HS. Subcutaneous injection. Weekly dosing.</td></tr>
+          <tr><td>Secukinumab (Cosentyx)</td><td>Anti-IL-17A</td><td><span class="approved-badge">FDA 2023 · EMA 2023</span></td><td>Second biologic approved for moderate-to-severe HS. Monthly maintenance.</td></tr>
+          <tr><td>Bimekizumab (Bimzelx)</td><td>Anti-IL-17A/F</td><td><span class="approved-badge">FDA Nov 2024 · EMA 2024</span></td><td>Newest approved biologic. Dual IL-17 blockade. Strong phase 3 data.</td></tr>
+          <tr><td>Povorcitinib</td><td>JAK1 inhibitor (oral)</td><td><span class="pipeline-badge">Phase 3 — Pipeline</span></td><td>Oral small molecule. Promising efficacy in trials.</td></tr>
+          <tr><td>Sonelokimab</td><td>Anti-IL-17A/F/C</td><td><span class="pipeline-badge">Phase 3 — Pipeline</span></td><td>Nanobody format targeting multiple IL-17 isoforms.</td></tr>
+          <tr><td>Lutikizumab</td><td>Anti-IL-1α/β</td><td><span class="pipeline-badge">Phase 2/3 — Pipeline</span></td><td>Dual IL-1 blockade; targets a different inflammatory pathway.</td></tr>
+        </tbody>
+      </table>
+      <h3>Surgery (Moderate–Severe)</h3>
+      <p>Surgery remains the most effective long-term option for advanced disease. Approaches include:</p>
+      <ul style="margin-left:1.5rem;margin-bottom:1.2rem;color:#3a3a3a;line-height:2;font-weight:300">
+        <li><strong>Deroofing/unroofing:</strong> Surgical opening of sinus tracts — lower recurrence than incision and drainage</li>
+        <li><strong>Wide local excision:</strong> Complete removal of all affected tissue in a region — most definitive option; high cure rates in the treated area</li>
+        <li><strong>Laser surgery:</strong> CO₂ and Nd:YAG lasers for deroofing and hair removal</li>
+        <li><strong>Skin grafting and reconstruction:</strong> For large defects after excision</li>
+      </ul>
+      <div class="callout">
+        <p><strong>Important:</strong> Surgery does not prevent new lesions in untreated areas. In severe disease, it is best combined with biologic therapy to reduce systemic inflammation and recurrence risk.</p>
+      </div>
+      <h3>Radiotherapy</h3>
+      <p>Low-dose radiotherapy has been studied in patients refractory to conventional treatments or ineligible for surgery. Studies report improvement rates of 72–78%. Rare side effects include mild skin burns; there is a theoretical long-term carcinogenesis risk. It is not a mainstream first-line option.</p>
+    </div>
+
+    <div data-lang="fr">
+      <span class="section-label">Prise en charge</span>
+      <h2>Traitements : une <em>approche par étapes</em></h2>
+      <p>Il n'existe actuellement <strong>aucun remède curatif</strong> pour la maladie de Verneuil, mais le traitement peut réduire considérablement les symptômes, ralentir la progression et améliorer la qualité de vie. Le traitement est adapté à la sévérité de la maladie.</p>
+      <h3>Mesures hygiéno-diététiques (tous stades)</h3>
+      <div class="treatment-grid">
+        <div class="treatment-item"><span class="t-label">Intervention prioritaire</span><h4>Sevrage tabagique</h4><p>Le changement de mode de vie le plus impactant. L'arrêt du tabac est associé à une amélioration mesurable de l'activité de la maladie.</p></div>
+        <div class="treatment-item"><span class="t-label">Thérapie adjuvante</span><h4>Gestion du poids</h4><p>L'atteinte et le maintien d'un poids sain réduit la friction mécanique et l'inflammation systémique. Même une perte de poids modeste peut apporter une amélioration significative.</p></div>
+        <div class="treatment-item"><span class="t-label">Soins cutanés</span><h4>Hygiène et soins de plaies</h4><p>Soins doux avec des lavants antiseptiques (chlorhexidine, zinc), vêtements amples pour réduire la friction, hygiène soigneuse des lésions drainantes.</p></div>
+        <div class="treatment-item"><span class="t-label">Éviction des facteurs déclenchants</span><h4>Adaptations alimentaires</h4><p>Certains patients rapportent une amélioration en réduisant les laitages et les aliments à indice glycémique élevé. Des recherches sont en cours.</p></div>
+      </div>
+      <h3>Traitements topiques (formes légères)</h3>
+      <div class="treatment-grid">
+        <div class="treatment-item"><span class="t-label">Traitement topique de 1ère ligne</span><h4>Clindamycine topique 1 %</h4><p>Appliquée deux fois par jour sur les zones atteintes. Réduit la charge bactérienne et l'infection secondaire.</p></div>
+        <div class="treatment-item"><span class="t-label">Anti-inflammatoire topique</span><h4>Résorcinol 15 %</h4><p>Appliqué sur les nodules et abcès individuels. Efficace pour réduire la douleur et la durée des lésions dans les formes légères à modérées.</p></div>
+      </div>
+      <h3>Antibiotiques systémiques (formes légères à modérées)</h3>
+      <p>Utilisés principalement pour leurs propriétés <strong>anti-inflammatoires</strong>. Protocoles courants : <strong>tétracyclines</strong> (doxycycline) ; <strong>clindamycine + rifampicine</strong> (10–12 semaines) ; dapsone ou métronidazole dans certains cas.</p>
+      <h3>Traitements hormonaux (femmes)</h3>
+      <p>Chez les femmes avec des poussées prémenstruelles, les <strong>contraceptifs oraux combinés</strong>, la <strong>spironolactone</strong> et l'<strong>acétate de cyprotérone</strong> peuvent réduire l'activité de la maladie.</p>
+      <h3>Biologiques — La pointe de l'innovation (formes modérées à sévères)</h3>
+      <table class="bio-table">
+        <thead>
+          <tr><th>Médicament</th><th>Cible</th><th>Approbation</th><th>Notes</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Adalimumab (Humira)</td><td>Anti-TNF-α</td><td><span class="approved-badge">FDA 2015 · EMA 2015</span></td><td>Premier biologique approuvé pour la HS. Injection sous-cutanée hebdomadaire.</td></tr>
+          <tr><td>Sécukinumab (Cosentyx)</td><td>Anti-IL-17A</td><td><span class="approved-badge">FDA 2023 · EMA 2023</span></td><td>Deuxième biologique approuvé. Entretien mensuel.</td></tr>
+          <tr><td>Bimékizumab (Bimzelx)</td><td>Anti-IL-17A/F</td><td><span class="approved-badge">FDA nov. 2024 · EMA 2024</span></td><td>Biologique le plus récent. Double blocage IL-17. Données de phase 3 solides.</td></tr>
+          <tr><td>Povorcitinib</td><td>Inhibiteur JAK1 (oral)</td><td><span class="pipeline-badge">Phase 3 — Pipeline</span></td><td>Petite molécule orale. Résultats prometteurs en essais cliniques.</td></tr>
+          <tr><td>Sonelokimab</td><td>Anti-IL-17A/F/C</td><td><span class="pipeline-badge">Phase 3 — Pipeline</span></td><td>Nanobody ciblant plusieurs isoformes de l'IL-17.</td></tr>
+          <tr><td>Lutikizumab</td><td>Anti-IL-1α/β</td><td><span class="pipeline-badge">Phase 2/3 — Pipeline</span></td><td>Double blocage IL-1 ; cible une voie inflammatoire différente.</td></tr>
+        </tbody>
+      </table>
+      <h3>Chirurgie (formes modérées à sévères)</h3>
+      <p>La chirurgie reste l'option la plus efficace à long terme pour les formes avancées :</p>
+      <ul style="margin-left:1.5rem;margin-bottom:1.2rem;color:#3a3a3a;line-height:2;font-weight:300">
+        <li><strong>Mise à plat (deroofing) :</strong> Ouverture chirurgicale des trajets fistuleux</li>
+        <li><strong>Exérèse large :</strong> Ablation complète de tous les tissus atteints dans une région — option la plus définitive</li>
+        <li><strong>Chirurgie laser :</strong> CO₂ et Nd:YAG pour la mise à plat et l'épilation</li>
+        <li><strong>Greffe cutanée et reconstruction :</strong> Pour les pertes de substance après exérèse</li>
+      </ul>
+      <div class="callout">
+        <p><strong>Important :</strong> La chirurgie ne prévient pas l'apparition de nouvelles lésions dans d'autres zones non traitées. Dans les formes sévères, elle doit idéalement être combinée à un traitement biologique.</p>
+      </div>
+      <h3>Radiothérapie</h3>
+      <p>La radiothérapie à faible dose a été étudiée chez les patients réfractaires. Des taux d'amélioration de 72 à 78 % ont été rapportés. Ce n'est pas une option de première ligne, mais une alternative dans des cas sélectionnés.</p>
+    </div>
+
+    <div data-lang="es">
+      <span class="section-label">Manejo</span>
+      <h2>Tratamiento: un <em>enfoque escalonado</em></h2>
+      <p>Actualmente <strong>no existe cura</strong> para la HS, pero el tratamiento puede reducir drásticamente los síntomas, frenar la progresión y mejorar la calidad de vida. El tratamiento se adapta a la severidad de la enfermedad.</p>
+      <h3>Modificaciones del estilo de vida (todos los estadios)</h3>
+      <div class="treatment-grid">
+        <div class="treatment-item"><span class="t-label">Intervención prioritaria</span><h4>Abandono del tabaco</h4><p>El cambio de estilo de vida más impactante. Dejar de fumar se asocia a una mejora medible de la actividad de la enfermedad.</p></div>
+        <div class="treatment-item"><span class="t-label">Terapia adyuvante</span><h4>Control del peso</h4><p>Alcanzar y mantener un peso saludable reduce la fricción mecánica y la inflamación sistémica. Incluso una pérdida de peso moderada puede producir mejoras significativas.</p></div>
+        <div class="treatment-item"><span class="t-label">Cuidado de la piel</span><h4>Higiene y cuidado de heridas</h4><p>Limpieza suave con jabones antisépticos (clorhexidina, zinc), ropa holgada para reducir la fricción, higiene cuidadosa de las lesiones drenantes.</p></div>
+        <div class="treatment-item"><span class="t-label">Evitar desencadenantes</span><h4>Adaptaciones dietéticas</h4><p>Algunos pacientes refieren mejoría reduciendo lácteos y alimentos de alto índice glucémico. Las investigaciones están en curso.</p></div>
+      </div>
+      <h3>Tratamientos tópicos (enfermedad leve)</h3>
+      <div class="treatment-grid">
+        <div class="treatment-item"><span class="t-label">Tópico de primera línea</span><h4>Clindamicina tópica 1%</h4><p>Aplicada dos veces al día en las zonas afectadas. Reduce la carga bacteriana y la infección secundaria.</p></div>
+        <div class="treatment-item"><span class="t-label">Antiinflamatorio tópico</span><h4>Resorcinol 15%</h4><p>Aplicado sobre nódulos y abscesos individuales. Ha demostrado eficacia en reducir el dolor y la duración de las lesiones en HS leve a moderada.</p></div>
+      </div>
+      <h3>Antibióticos sistémicos (leve–moderada)</h3>
+      <p>Se usan principalmente por sus propiedades <strong>antiinflamatorias</strong>. Pautas habituales: <strong>tetraciclinas</strong> (doxiciclina); combinación <strong>clindamicina + rifampicina</strong> (10–12 semanas); dapsona o metronidazol en casos específicos.</p>
+      <h3>Terapias hormonales (mujeres)</h3>
+      <p>En mujeres con brotes premenstruales, los <strong>anticonceptivos orales combinados</strong>, la <strong>espironolactona</strong> y el <strong>acetato de ciproterona</strong> pueden reducir la actividad de la enfermedad.</p>
+      <h3>Biológicos — La vanguardia (moderada–grave)</h3>
+      <table class="bio-table">
+        <thead>
+          <tr><th>Fármaco</th><th>Diana</th><th>Aprobación</th><th>Notas</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Adalimumab (Humira)</td><td>Anti-TNF-α</td><td><span class="approved-badge">FDA 2015 · EMA 2015</span></td><td>Primer biológico aprobado para HS. Inyección subcutánea semanal.</td></tr>
+          <tr><td>Secukinumab (Cosentyx)</td><td>Anti-IL-17A</td><td><span class="approved-badge">FDA 2023 · EMA 2023</span></td><td>Segundo biológico aprobado. Mantenimiento mensual.</td></tr>
+          <tr><td>Bimekizumab (Bimzelx)</td><td>Anti-IL-17A/F</td><td><span class="approved-badge">FDA nov. 2024 · EMA 2024</span></td><td>El biológico más reciente. Doble bloqueo IL-17. Sólidos datos de fase 3.</td></tr>
+          <tr><td>Povorcitinib</td><td>Inhibidor JAK1 (oral)</td><td><span class="pipeline-badge">Fase 3 — Pipeline</span></td><td>Molécula pequeña oral. Resultados prometedores en ensayos.</td></tr>
+          <tr><td>Sonelokimab</td><td>Anti-IL-17A/F/C</td><td><span class="pipeline-badge">Fase 3 — Pipeline</span></td><td>Formato nanobody que apunta a múltiples isoformas de IL-17.</td></tr>
+          <tr><td>Lutikizumab</td><td>Anti-IL-1α/β</td><td><span class="pipeline-badge">Fase 2/3 — Pipeline</span></td><td>Doble bloqueo IL-1; actúa sobre una vía inflamatoria diferente.</td></tr>
+        </tbody>
+      </table>
+      <h3>Cirugía (moderada–grave)</h3>
+      <ul style="margin-left:1.5rem;margin-bottom:1.2rem;color:#3a3a3a;line-height:2;font-weight:300">
+        <li><strong>Deroofing (destechamiento):</strong> Apertura quirúrgica de los trayectos fistulosos</li>
+        <li><strong>Escisión amplia:</strong> Extirpación completa de todos los tejidos afectados — la opción más definitiva</li>
+        <li><strong>Cirugía láser:</strong> CO₂ y Nd:YAG para destechamiento y depilación</li>
+        <li><strong>Injerto cutáneo y reconstrucción:</strong> Para defectos extensos tras la escisión</li>
+      </ul>
+      <div class="callout">
+        <p><strong>Importante:</strong> La cirugía no previene nuevas lesiones en zonas no tratadas. En enfermedad grave, se combina idealmente con terapia biológica.</p>
+      </div>
+      <h3>Radioterapia</h3>
+      <p>La radioterapia de baja dosis ha sido estudiada en pacientes refractarios. Se han reportado tasas de mejora del 72–78%. No es una opción de primera línea, sino una alternativa en casos seleccionados.</p>
+    </div>
+  </div>
+</section>
+
+<!-- LIVING WITH IT -->
+<section id="life">
+  <div class="section-inner">
+    <div data-lang="en">
+      <span class="section-label">Daily life</span>
+      <h2>Living with <em>Hidradenitis Suppurativa</em></h2>
+      <p>Living with HS is profoundly challenging. The combination of <strong>chronic pain, disfiguring lesions, unpredictable flares, and stigma</strong> affects every aspect of daily life — work, relationships, intimacy, and self-image. Yet with the right support and management, many patients achieve good disease control and meaningful quality of life.</p>
+      <div class="cards">
+        <div class="card"><span class="card-icon">💼</span><h4>Work & Career</h4><p>Absenteeism, reduced productivity, and difficulty with physical activity or certain clothing can impact professional life. Workplace accommodations and open communication with employers can help.</p></div>
+        <div class="card"><span class="card-icon">❤️</span><h4>Relationships & Intimacy</h4><p>Lesion location and discharge can create profound intimacy challenges. Partners and loved ones benefit from education about the disease. Many patients find that honesty and support networks are transformative.</p></div>
+        <div class="card"><span class="card-icon">🧠</span><h4>Mental Health</h4><p>Seeking psychological support is not a sign of weakness — it is an essential part of HS management. Cognitive-behavioral therapy, support groups, and peer networks have demonstrated benefit.</p></div>
+        <div class="card"><span class="card-icon">👕</span><h4>Practical Tips</h4><p>Loose, breathable clothing (linen, cotton) reduces friction. Wound dressings for active lesions prevent staining. Cool showers may ease flare pain. Heat and sweat can trigger flares.</p></div>
+        <div class="card"><span class="card-icon">🍽️</span><h4>Diet</h4><p>While no diet is proven to cure HS, an anti-inflammatory approach (Mediterranean-style diet, limiting dairy and high-GI foods, staying hydrated) is broadly recommended.</p></div>
+        <div class="card"><span class="card-icon">🤝</span><h4>Patient Community</h4><p>Connecting with others who have HS through patient associations and online communities provides invaluable emotional support, practical tips, and advocacy.</p></div>
+      </div>
+      <div class="callout">
+        <p><strong>You are not alone:</strong> HS affects an estimated 1 in 100 people. Many live normal, fulfilling lives with appropriate treatment. Advocacy organizations are fighting to reduce diagnostic delays, improve access to care, and fund research into better treatments.</p>
+      </div>
+    </div>
+    <div data-lang="fr">
+      <span class="section-label">Vie quotidienne</span>
+      <h2>Vivre avec la <em>maladie de Verneuil</em></h2>
+      <p>Vivre avec la maladie de Verneuil est profondément éprouvant. La combinaison de <strong>douleurs chroniques, de lésions défigurantes, de poussées imprévisibles et de stigmatisation</strong> affecte tous les aspects de la vie quotidienne. Mais avec un soutien et une prise en charge appropriés, de nombreux patients parviennent à contrôler leur maladie.</p>
+      <div class="cards">
+        <div class="card"><span class="card-icon">💼</span><h4>Vie professionnelle</h4><p>L'absentéisme, la réduction de la productivité et les difficultés avec certains vêtements ou activités physiques peuvent impacter la vie professionnelle. Des aménagements du poste de travail peuvent aider.</p></div>
+        <div class="card"><span class="card-icon">❤️</span><h4>Relations et intimité</h4><p>La localisation des lésions et les écoulements peuvent créer de profondes difficultés d'intimité. L'éducation du partenaire et des proches est essentielle.</p></div>
+        <div class="card"><span class="card-icon">🧠</span><h4>Santé mentale</h4><p>Chercher un soutien psychologique est une composante essentielle de la prise en charge. La thérapie cognitivo-comportementale et les groupes de soutien ont démontré leur bénéfice.</p></div>
+        <div class="card"><span class="card-icon">👕</span><h4>Conseils pratiques</h4><p>Vêtements amples et respirants (lin, coton) pour réduire les frictions. Pansements pour les lésions actives. Douches fraîches pour calmer les poussées. La chaleur et la transpiration peuvent déclencher des flambées.</p></div>
+        <div class="card"><span class="card-icon">🍽️</span><h4>Alimentation</h4><p>Aucun régime n'est prouvé curatif, mais une alimentation anti-inflammatoire (type méditerranéen, limitation des laitages et aliments à IG élevé) est globalement recommandée.</p></div>
+        <div class="card"><span class="card-icon">🤝</span><h4>Communauté des patients</h4><p>Rejoindre des associations de patients et des communautés en ligne apporte un soutien émotionnel inestimable, des conseils pratiques et de la force collective.</p></div>
+      </div>
+      <div class="callout">
+        <p><strong>Vous n'êtes pas seul(e) :</strong> La maladie de Verneuil touche environ 1 personne sur 100. De nombreux patients mènent une vie normale et épanouie avec une prise en charge adaptée. Les associations militent pour réduire les délais diagnostiques et améliorer l'accès aux soins.</p>
+      </div>
+    </div>
+    <div data-lang="es">
+      <span class="section-label">Vida diaria</span>
+      <h2>Vivir con la <em>enfermedad de Verneuil</em></h2>
+      <p>Vivir con la HS es profundamente desafiante. La combinación de <strong>dolor crónico, lesiones desfigurantes, brotes impredecibles y estigma</strong> afecta todos los aspectos de la vida diaria. Sin embargo, con el apoyo y el manejo adecuados, muchos pacientes logran un buen control de la enfermedad.</p>
+      <div class="cards">
+        <div class="card"><span class="card-icon">💼</span><h4>Trabajo y carrera</h4><p>El absentismo, la reducción de la productividad y las dificultades con ciertas actividades o ropa pueden impactar la vida profesional. Los ajustes laborales pueden ser de gran ayuda.</p></div>
+        <div class="card"><span class="card-icon">❤️</span><h4>Relaciones e intimidad</h4><p>La localización de las lesiones y el drenaje pueden crear profundas dificultades de intimidad. La educación del entorno cercano es fundamental.</p></div>
+        <div class="card"><span class="card-icon">🧠</span><h4>Salud mental</h4><p>Buscar apoyo psicológico es esencial. La terapia cognitivo-conductual y los grupos de apoyo han demostrado su beneficio en pacientes con HS.</p></div>
+        <div class="card"><span class="card-icon">👕</span><h4>Consejos prácticos</h4><p>Ropa holgada y transpirable (lino, algodón) para reducir la fricción. Apósitos para lesiones activas. Duchas frías para calmar los brotes. El calor y el sudor pueden desencadenarlos.</p></div>
+        <div class="card"><span class="card-icon">🍽️</span><h4>Dieta</h4><p>Ninguna dieta ha demostrado curar la HS, pero un enfoque antiinflamatorio (dieta mediterránea, limitar lácteos y alimentos de alto índice glucémico) es ampliamente recomendado.</p></div>
+        <div class="card"><span class="card-icon">🤝</span><h4>Comunidad de pacientes</h4><p>Conectarse con otros pacientes a través de asociaciones y comunidades en línea proporciona un apoyo emocional invaluable, consejos prácticos y fuerza colectiva.</p></div>
+      </div>
+      <div class="callout">
+        <p><strong>No estás solo/a:</strong> La HS afecta aproximadamente a 1 de cada 100 personas. Muchos pacientes llevan vidas normales y plenas con el tratamiento adecuado. Las organizaciones de pacientes luchan por reducir los retrasos diagnósticos y mejorar el acceso a la atención.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESOURCES -->
+<section id="resources">
+  <div class="section-inner">
+    <div data-lang="en">
+      <span class="section-label">Help & Support</span>
+      <h2>Resources and <em>Support Organizations</em></h2>
+      <p>If you or someone you know has HS, the following organizations provide patient information, support networks, and advocacy. Always consult a <strong>dermatologist</strong> or specialist for diagnosis and treatment decisions.</p>
+      <div class="resource-links">
+        <a class="resource-link" href="https://www.hs-foundation.org" target="_blank"><span class="r-country">🇺🇸 USA / International</span><span class="r-name">HS Foundation</span><span class="r-desc">Patient advocacy, research funding, provider finder, annual conference.</span></a>
+        <a class="resource-link" href="https://www.afrh.fr" target="_blank"><span class="r-country">🇫🇷 France</span><span class="r-name">AFRH — Association Française pour la Recherche sur l'Hidrosadénite</span><span class="r-desc">French patient association focused on research and awareness for HS.</span></a>
+        <a class="resource-link" href="https://www.solidarite-verneuil.org" target="_blank"><span class="r-country">🇫🇷 France</span><span class="r-name">Solidarité Verneuil</span><span class="r-desc">French patient support network providing information, forum, and solidarity.</span></a>
+        <a class="resource-link" href="https://www.acneantes.org" target="_blank"><span class="r-country">🇪🇸 Spain</span><span class="r-name">Acnéantes</span><span class="r-desc">Spanish patient association dedicated to acne inversa / HS awareness and support.</span></a>
+        <a class="resource-link" href="https://www.hs-uk.org.uk" target="_blank"><span class="r-country">🇬🇧 United Kingdom</span><span class="r-name">HS UK</span><span class="r-desc">UK-based patient charity offering support, resources and HS specialist referral guidance.</span></a>
+        <a class="resource-link" href="https://www.dermato-info.fr" target="_blank"><span class="r-country">🇫🇷 France — Medical</span><span class="r-name">Dermato-Info (SFD)</span><span class="r-desc">Patient information from the French Society of Dermatology. Comprehensive HS page.</span></a>
+        <a class="resource-link" href="https://www.pasteur.fr/fr/centre-medical/fiches-maladies/maladie-verneuil" target="_blank"><span class="r-country">🇫🇷 France — Medical</span><span class="r-name">Institut Pasteur — Maladie de Verneuil</span><span class="r-desc">Detailed medical fact sheet from the Institut Pasteur.</span></a>
+        <a class="resource-link" href="https://www.myhsteam.com" target="_blank"><span class="r-country">🌍 International</span><span class="r-name">myHSteam</span><span class="r-desc">Online community for people living with HS — peer support, tips, and shared experiences.</span></a>
+      </div>
+    </div>
+    <div data-lang="fr">
+      <span class="section-label">Aide &amp; soutien</span>
+      <h2>Ressources et <em>associations de patients</em></h2>
+      <p>Si vous ou un proche êtes atteint de la maladie de Verneuil, les organisations suivantes proposent des informations, des réseaux de soutien et un engagement pour la reconnaissance de la maladie. Consultez toujours un <strong>dermatologue</strong> ou un spécialiste pour le diagnostic et les décisions thérapeutiques.</p>
+      <div class="resource-links">
+        <a class="resource-link" href="https://www.afrh.fr" target="_blank"><span class="r-country">🇫🇷 France</span><span class="r-name">AFRH — Association Française pour la Recherche sur l'Hidrosadénite</span><span class="r-desc">Association française centrée sur la recherche et la sensibilisation à la HS.</span></a>
+        <a class="resource-link" href="https://www.solidarite-verneuil.org" target="_blank"><span class="r-country">🇫🇷 France</span><span class="r-name">Solidarité Verneuil</span><span class="r-desc">Réseau de soutien aux patients offrant informations, forum et solidarité.</span></a>
+        <a class="resource-link" href="https://www.dermato-info.fr" target="_blank"><span class="r-country">🇫🇷 France — Médical</span><span class="r-name">Dermato-Info (SFD)</span><span class="r-desc">Informations patients de la Société Française de Dermatologie. Page complète sur la HS.</span></a>
+        <a class="resource-link" href="https://www.pasteur.fr/fr/centre-medical/fiches-maladies/maladie-verneuil" target="_blank"><span class="r-country">🇫🇷 France — Médical</span><span class="r-name">Institut Pasteur — Maladie de Verneuil</span><span class="r-desc">Fiche maladie détaillée de l'Institut Pasteur.</span></a>
+        <a class="resource-link" href="https://www.snfcp.org/informations-maladies/fistules-anales-suppurations/maladie-de-verneuil/" target="_blank"><span class="r-country">🇫🇷 France — Médical</span><span class="r-name">SNFCP — Société Nationale Française de Colo-Proctologie</span><span class="r-desc">Information médicale sur la maladie de Verneuil par les spécialistes proctologues.</span></a>
+        <a class="resource-link" href="https://www.hs-foundation.org" target="_blank"><span class="r-country">🇺🇸 USA / International</span><span class="r-name">HS Foundation</span><span class="r-desc">Plaidoyer pour les patients, financement de la recherche, localisateur de médecins.</span></a>
+        <a class="resource-link" href="https://www.myhsteam.com" target="_blank"><span class="r-country">🌍 International</span><span class="r-name">myHSteam</span><span class="r-desc">Communauté en ligne de personnes vivant avec la HS — soutien entre pairs et témoignages.</span></a>
+      </div>
+    </div>
+    <div data-lang="es">
+      <span class="section-label">Ayuda y apoyo</span>
+      <h2>Recursos y <em>organizaciones de apoyo</em></h2>
+      <p>Si usted o alguien cercano tiene HS, las siguientes organizaciones ofrecen información, redes de apoyo y defensa de los derechos de los pacientes. Consulte siempre a un <strong>dermatólogo</strong> o especialista para el diagnóstico y las decisiones de tratamiento.</p>
+      <div class="resource-links">
+        <a class="resource-link" href="https://www.acneantes.org" target="_blank"><span class="r-country">🇪🇸 España</span><span class="r-name">Acnéantes</span><span class="r-desc">Asociación española dedicada a la sensibilización y apoyo de pacientes con acné inverso / HS.</span></a>
+        <a class="resource-link" href="https://www.afrh.fr" target="_blank"><span class="r-country">🇫🇷 Francia</span><span class="r-name">AFRH — Asociación Francesa para la Investigación sobre la Hidrosadenitits</span><span class="r-desc">Asociación francesa centrada en investigación y concienciación sobre la HS.</span></a>
+        <a class="resource-link" href="https://www.hs-foundation.org" target="_blank"><span class="r-country">🇺🇸 EE.UU. / Internacional</span><span class="r-name">HS Foundation</span><span class="r-desc">Defensa del paciente, financiación de investigación, localizador de médicos especializados.</span></a>
+        <a class="resource-link" href="https://www.hs-uk.org.uk" target="_blank"><span class="r-country">🇬🇧 Reino Unido</span><span class="r-name">HS UK</span><span class="r-desc">Organización benéfica de pacientes con orientación sobre derivación a especialistas en HS.</span></a>
+        <a class="resource-link" href="https://www.myhsteam.com" target="_blank"><span class="r-country">🌍 Internacional</span><span class="r-name">myHSteam</span><span class="r-desc">Comunidad en línea para personas que viven con HS — apoyo entre pares y experiencias compartidas.</span></a>
+        <a class="resource-link" href="https://www.pasteur.fr/fr/centre-medical/fiches-maladies/maladie-verneuil" target="_blank"><span class="r-country">🇫🇷 Francia — Médico</span><span class="r-name">Institut Pasteur — Maladie de Verneuil</span><span class="r-desc">Ficha médica detallada del Institut Pasteur (en francés).</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MEDICAL DISCLAIMER -->
+<div class="notice">
+  <div class="notice-inner">
+    <div data-lang="en">
+      <h2>Medical Disclaimer</h2>
+      <p>This website is intended for <strong>educational and informational purposes only</strong>. It does not constitute medical advice and should not be used as a substitute for professional medical consultation, diagnosis, or treatment.</p>
+      <p>If you suspect you have Verneuil's disease / HS, please consult a qualified <strong>dermatologist</strong> or healthcare professional. Always seek the advice of your physician before making any medical decisions.</p>
+    </div>
+    <div data-lang="fr">
+      <h2>Avertissement médical</h2>
+      <p>Ce site est destiné à des fins <strong>éducatives et informatives uniquement</strong>. Il ne constitue pas un avis médical et ne doit pas se substituer à une consultation médicale professionnelle, à un diagnostic ou à un traitement.</p>
+      <p>Si vous pensez être atteint de la maladie de Verneuil, veuillez consulter un <strong>dermatologue</strong> ou un professionnel de santé qualifié. Demandez toujours l'avis de votre médecin avant de prendre toute décision médicale.</p>
+    </div>
+    <div data-lang="es">
+      <h2>Aviso médico</h2>
+      <p>Este sitio web tiene fines <strong>educativos e informativos únicamente</strong>. No constituye consejo médico y no debe usarse como sustituto de una consulta médica profesional, diagnóstico o tratamiento.</p>
+      <p>Si sospecha que tiene la enfermedad de Verneuil / HS, consulte a un <strong>dermatólogo</strong> o profesional sanitario cualificado. Busque siempre el consejo de su médico antes de tomar cualquier decisión médica.</p>
+    </div>
+  </div>
+</div>
+
+</main>
+
+<footer>
+  <strong>Verneuil's Disease · Maladie de Verneuil · Enfermedad de Verneuil</strong><br>
+  A comprehensive multilingual resource on Hidradenitis Suppurativa (HS / Acne Inversa)<br><br>
+  Content compiled from peer-reviewed research, Institut Pasteur, Dermato-Info, HS Foundation, SNFCP,<br>
+  PubMed/NIH studies, and current clinical guidelines. Last updated: 2025.<br><br>
+  <span style="opacity:0.4">This site is for educational purposes only. Always consult a qualified healthcare professional.</span>
+</footer>
+
+<script>
+  function setLang(lang) {
+    document.body.className = 'lang-' + lang;
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+      btn.classList.toggle('active', btn.textContent.toLowerCase() === lang);
+    });
+    document.documentElement.lang = lang;
+  }
+
+  // Smooth reveal on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.07 });
+
+  document.querySelectorAll('section .section-inner > [data-lang]').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
